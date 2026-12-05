@@ -1,0 +1,76 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel and data automation tools | أدوات أتمتة إكسل والبيانات</title>
+<meta name="description" content="Six tested Python tools for spreadsheet jobs. Demo data only.">
+<style>
+:root{--ink:#17202a;--bg:#f4f6fa;--brand:#1f3a5f;--accent:#2a7a3a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,#1f3a5f,#2b5a8a);color:#fff;padding:48px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(24px,5vw,40px)}header p{margin:4px auto;max-width:720px;opacity:.95}
+.badge{display:inline-block;background:#fff3cd;color:#6b5200;border-radius:999px;padding:4px 14px;font-weight:700;margin-top:14px}
+.lang{position:absolute;top:12px;left:12px}.lang button{border:0;background:#ffffff33;color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:28px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #0001}.card h3{margin:0 0 6px;color:var(--brand)}
+.card img{width:100%;border-radius:8px;border:1px solid #dde2ea;margin:6px 0}
+pre{background:#101820;color:#7ee787;padding:10px;border-radius:8px;overflow:auto;font-size:13px;text-align:left}
+.tested{color:var(--accent);font-weight:600;font-size:14px}.limit{color:#6b5200;font-size:14px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600}
+.note{background:#fff;border-radius:14px;padding:18px;margin:24px 0;box-shadow:0 2px 10px #0001}
+footer{text-align:center;padding:24px;color:#556}
+html[dir=rtl] .en{display:none}html[dir=ltr] .ar{display:none}
+</style></head><body>
+<header><div class="lang"><button onclick="t()">AR / EN</button></div>
+<h1><span class="ar">أدوات أتمتة إكسل والبيانات</span><span class="en">Excel and data automation tools</span></h1>
+<p class="ar">ست أدوات بايثون صغيرة ومجربة لأشغال إكسل: دمج، تنظيف، تقسيم، تحويل جداول، ساعات عمل، ومطابقة كشوف.</p>
+<p class="en">Six small, tested Python tools for spreadsheet work: merge, clean, split, convert tables, hours reports and reconciliation.</p>
+<span class="badge"><span class="ar">كل البيانات هنا تجريبية، مفيش بيانات عملاء</span><span class="en">All data here is demo data. No client data.</span></span></header>
+<main><section class="grid">
+<article class="card"><h3><span class="ar">دمج الشيتات</span><span class="en">Merge sheets</span></h3>
+<p class="ar">دمج شيتات كتير (ترتيب الأعمدة أو لغة العناوين مختلفة) في جدول واحد نظيف مع ملخص لكل فرع.</p><p class="en">Merge many sheets (different column order, English or Arabic headers) into one clean table plus a per-branch summary.</p>
+<img src="assets/merge_sheets.png" alt="before and after, demo data" loading="lazy"><img src="assets/merge_sheets.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 14 rows in, 14 merged, grand total 722, matching the independently computed total.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Reads 4 columns only: date, item, qty, price.</span></p>
+<pre dir="ltr">python merge_sheets.py sample_branches.xlsx my_merged_report.xlsx</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/merge_sheets"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<article class="card"><h3><span class="ar">تنظيف المبيعات وتقرير شهري</span><span class="en">Sales cleaning and monthly report</span></h3>
+<p class="ar">تصحيح السعر والكمية المبدلين بالاعتماد على قائمة الأسعار، واستبعاد الفواتير غير المدفوعة، وعمل تقرير شهري.</p><p class="en">Fix swapped price/quantity cells using the allowed price list, drop unpaid invoices, and build a monthly report.</p>
+<img src="assets/sales_report.png" alt="before and after, demo data" loading="lazy"><img src="assets/sales_report.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 40 rows in, 2 removed (not paid), 10 swapped cells fixed, 13 report lines, total qty 105, matching the correct count.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Needs a price list. If quantity happens to equal price, a swap may go unnoticed.</span></p>
+<pre dir="ltr">python sales_report.py sample_sales.xlsx my_report.xlsx</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/sales_report"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<article class="card"><h3><span class="ar">تقسيم ملف حسب عمود</span><span class="en">Split a file by column</span></h3>
+<p class="ar">تقسيم شيت واحد لملف إكسل منفصل لكل قيمة في عمود (قسم، فرع، عميل). الخلايا الفاضية بتتجمع في blank.xlsx.</p><p class="en">Split one sheet into a separate Excel file for each value of a column (department, branch, client). Empty cells go to blank.xlsx.</p>
+<img src="assets/split_by_column.png" alt="before and after, demo data" loading="lazy"><img src="assets/split_by_column.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 30 rows became 4 files (IT 9, HR 7, Sales 10, blank 4), total 30.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Reads the first sheet only.</span></p>
+<pre dir="ltr">python split_by_column.py sample_staff.xlsx dept my_by_dept</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/split_by_column"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<article class="card"><h3><span class="ar">جداول HTML إلى إكسل</span><span class="en">HTML tables to Excel</span></h3>
+<p class="ar">تحويل الجداول في ملف HTML محفوظ لشيتات إكسل، شيت لكل جدول. الأرقام بتتحول لأرقام فعلية (الفواصل بتتشال).</p><p class="en">Turn the tables in a saved HTML file into Excel sheets, one sheet per table. Numbers become real numbers (thousands separators removed).</p>
+<img src="assets/html_tables_to_excel.png" alt="before and after, demo data" loading="lazy"><img src="assets/html_tables_to_excel.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 2 tables, 15 rows, values matched the source.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Works on a file you saved locally (it does not open websites). Simple tables, no merged cells.</span></p>
+<pre dir="ltr">python html_tables_to_excel.py sample_page.html my_tables_out.xlsx</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/html_tables_to_excel"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<article class="card"><h3><span class="ar">تقرير ساعات العمل</span><span class="en">Weekly hours report</span></h3>
+<p class="ar">تحويل سجل الحضور والانصراف لساعات كل موظف في كل أسبوع. الصفوف الناقصة أو اللي الخروج فيها قبل الدخول بتروح لشيت Review.</p><p class="en">Turn a clock-in/clock-out log into hours per employee per week. Rows with a missing time or an exit before entry go to a Review sheet.</p>
+<img src="assets/hours_report.png" alt="before and after, demo data" loading="lazy"><img src="assets/hours_report.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 36 rows, 34 counted, 2 for review, 6 employee-weeks, hours matched the independent calculation.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Does not handle shifts that cross midnight.</span></p>
+<pre dir="ltr">python hours_report.py sample_log.xlsx my_hours_out.xlsx</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/hours_report"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<article class="card"><h3><span class="ar">مطابقة كشفين</span><span class="en">Reconcile two lists</span></h3>
+<p class="ar">مطابقة كشف البنك مع دفتر الحسابات: المتطابق، نفس المرجع بمبلغ مختلف، وما هو موجود في جهة واحدة بس.</p><p class="en">Match a bank statement against a ledger: matched rows, same reference with a different amount, and rows only on one side.</p>
+<img src="assets/reconcile.png" alt="before and after, demo data" loading="lazy"><img src="assets/reconcile.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 40 ledger rows and 39 bank rows gave 33 matched, 3 amount differences, 4 only in the ledger, 3 only in the bank, equal to the answers planted in advance.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: If two rows share an amount within a few days and one is missing, the count and amount are right but the tool may flag the wrong one of the two. No split-payment matching.</span></p>
+<pre dir="ltr">python reconcile.py ledger.xlsx bank.xlsx my_report.xlsx</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/reconcile"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+</section>
+<section class="note"><h3><span class="ar">إزاي أجرب؟</span><span class="en">How to try</span></h3>
+<p class="ar">محتاج بايثون 3 و pip install openpyxl. حمّل الريبو وشغّل أي أداة من فولدرها على الملف التجريبي.</p>
+<p class="en">You need Python 3 and <code>pip install openpyxl</code>. Download the repo and run any tool from its folder on the sample file.</p>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools"><span class="ar">الريبو على GitHub</span><span class="en">Repository on GitHub</span></a></section></main>
+<footer>Mohamed Ehab (mohamed-ehab-py)</footer>
+<script>function t(){var h=document.documentElement;var ar=h.dir==='rtl';h.dir=ar?'ltr':'rtl';h.lang=ar?'en':'ar'}</script>
+</body></html>
