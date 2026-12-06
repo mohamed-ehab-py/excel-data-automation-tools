@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دمج شيتات الفروع في تقرير واحد — أداة تجريبية تشتغل في المتصفح</title>
+<meta name="description" content="أداة تجريبية بتدمج شيتات الإكسل في جدول واحد وملخص لكل فرع، بتشتغل جوه المتصفح من غير رفع الملف على أي سيرفر. بيانات تجريبية.">
+<style>
+:root{--ink:#17202a;--bg:#f4f6fa;--brand:#1f3a5f;--brand2:#2b5a8a;--accent:#2a7a3a;--warn:#6b5200;--line:#dde2ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#1f3a5f,#2b5a8a);color:#fff;padding:40px 20px 34px;text-align:center}
+header h1{margin:0 0 10px;font-size:clamp(22px,4.4vw,36px);line-height:1.35}
+header p{margin:6px auto;max-width:760px;opacity:.95;font-size:16px}
+.badge{display:inline-block;background:#fff3cd;color:var(--warn);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.sig{margin-top:14px;font-size:13px;opacity:.8}
+main{max-width:1080px;margin:0 auto;padding:26px 16px 10px}
+.panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px #0001;margin-bottom:20px}
+.panel h2{margin:0 0 12px;font-size:19px;color:var(--brand)}
+.panel h3{margin:18px 0 8px;font-size:15px;color:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#17304f}
+.btn.ghost{background:#eef2f8;color:var(--brand);border:1px solid var(--line)}
+.btn.ghost:hover{background:#e3eaf4}
+.btn.dl{background:var(--accent);color:#fff;margin-top:16px}
+.btn.dl:hover{background:#22632f}
+.hint{color:#5b6775;font-size:14px;margin:12px 0 0}
+.file-meta{margin:10px 0 0;font-size:14px;color:var(--brand);font-weight:600;min-height:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px;color:var(--brand);line-height:1.3;direction:ltr;text-align:right}
+.stat span{font-size:13px;color:#5b6775}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{background:#eef2f8;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;display:flex;gap:8px;align-items:baseline}
+.chip strong{color:var(--brand)}
+.chip em{color:var(--warn);font-style:normal;font-size:12px}
+.ignored{color:var(--warn);font-size:13px;margin:10px 0 0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid #eef1f6;text-align:right;white-space:nowrap}
+thead th{position:sticky;top:0;background:#f0f4fa;color:var(--brand);font-size:13px;z-index:1}
+tbody tr:nth-child(even){background:#fafbfe}
+td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#5b6775;margin:8px 0 0}
+.only-narrow{display:none;font-size:12px;color:#5b6775;margin:6px 0 0}
+.limits{border-right:6px solid var(--warn)}
+.limits ul{margin:8px 0 0;padding-inline-start:20px}
+.limits li{margin-bottom:6px;font-size:15px}
+.limits b{color:var(--brand)}
+footer{text-align:center;padding:22px;color:#556;font-size:13px}
+footer a{color:var(--brand)}
+@media (max-width:560px){
+  .stat b{font-size:20px}
+  main{padding:14px 8px 6px}
+  .panel{padding:14px 10px}
+  th,td{padding:5px 4px;font-size:11.5px}
+  .table-wrap{max-height:360px}
+  .only-narrow:not([hidden]){display:block}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">نسخة تجريبية — كل البيانات وهمية</div>
+  <h1>دمج شيتات الفروع في تقرير واحد</h1>
+  <p>ارفع ملف إكسل فيه شيت لكل فرع، والأداة بتطلّع جدول واحد نضيف وملخص لكل فرع. الملف بيتقرأ جوه المتصفح بس، مفيش رفع على أي سيرفر ومفيش تخزين.</p>
+  <div class="sig">أدوات الأتمتة والبيانات · Mohamed Ehab</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1) اختار البيانات</h2>
+    <div class="actions">
+      <button id="btnSample" class="btn primary" type="button">جرّب على البيانات التجريبية (3 فروع)</button>
+      <label class="btn ghost" for="fileInput">ارفع ملف إكسل من عندك</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <p class="hint">البيانات التجريبية هي نفس ملف المثال في البورتفوليو: 3 شيتات بترتيب أعمدة مختلف وعناوين عربي وإنجليزي، 14 صف، الإجمالي 722.</p>
+    <p class="hint">تحب تجرّب ملف فيه مشاكل؟ <a href="#" id="btnSampleMessy">ملف فيه صفوف فاضية وأرقام مكتوبة كنص</a>.</p>
+    <p id="fileMeta" class="file-meta"></p>
+  </section>
+
+  <section class="panel" id="results" hidden>
+    <h2>2) النتيجة</h2>
+    <p class="note" id="sourceLine"></p>
+    <div class="stats">
+      <div class="stat"><b id="statIn">0</b><span>صفوف دخلت</span></div>
+      <div class="stat"><b id="statMerged">0</b><span>صفوف اندمجت</span></div>
+      <div class="stat"><b id="statSkipped">0</b><span>صفوف فاضية اتشطبت</span></div>
+      <div class="stat"><b id="statBranches">0</b><span>شيتات</span></div>
+      <div class="stat"><b id="statTotal">0</b><span>الإجمالي</span></div>
+    </div>
+    <div class="chips" id="sheetChips"></div>
+    <p class="ignored" id="ignoredLine" hidden></p>
+
+    <h3>الجدول المدمج</h3>
+    <p class="only-narrow" id="scrollHint" hidden>الجدول أعرض من الشاشة، اسحبه يمين وشمال تشوف باقي الأعمدة.</p>
+    <div id="mergedTable"></div>
+    <p class="note" id="previewNote"></p>
+
+    <h3>ملخص الفروع</h3>
+    <div id="summaryTable"></div>
+
+    <button id="btnDownload" class="btn dl" type="button">نزّل التقرير (xlsx)</button>
+    <p class="note">الملف اللي بيتنزّل فيه شيت All بكل الصفوف وشيت Summary بالملخص، بنفس ترتيب النسخة اللي بتشتغل بالبايثون.</p>
+  </section>
+
+  <section class="panel limits">
+    <h2>حدود الأداة (بصراحة)</h2>
+    <ul>
+      <li><b>أربع أعمدة بس:</b> التاريخ، الصنف، الكمية، السعر. أي عمود تاني بيتقرا ومش بيتحوّل للجدول المدمج. العناوين بالعربي أو الإنجليزي، وبأي ترتيب.</li>
+      <li><b>أول صف في كل شيت هو العناوين.</b> لو الملف فيه عنوان فوق الجدول أو دمج خلايا، الأداة مش هتعرف تقراه لوحده.</li>
+      <li><b>مفيش تنسيق:</b> الألوان والمعادلات والتنسيق الشرطي مش بينتقلوا. التقرير أرقام وقيم بس.</li>
+      <li><b>الملفات لحد 5 ميجا.</b> ملفات أكبر أو فيها ماكروهات مش مدعومة في النسخة دي.</li>
+      <li><b>اتجربت على بيانات تجريبية بس،</b> مش على بيانات عميل حقيقي. النتيجة على ملفك ممكن تحتاج مراجعة سريعة قبل ما تعتمدها.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  أداة تجريبية من Mohamed Ehab · البيانات اللي بتشوفها وهمية · الكود والملفات التجريبية على <a href="https://github.com/mohamed-ehab-py/excel-data-automation-tools" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script src="xlsx.full.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
