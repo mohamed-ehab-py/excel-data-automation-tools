@@ -24,6 +24,13 @@ html[dir=rtl] .en{display:none}html[dir=ltr] .ar{display:none}
 <p class="en">Eight small, tested Python tools, plus two ready-to-sell Arabic Excel documents: an invoice and quote template, and an attendance and hours log.</p>
 <span class="badge"><span class="ar">كل البيانات هنا تجريبية، مفيش بيانات عملاء</span><span class="en">All data here is demo data. No client data.</span></span></header>
 <main><section class="note" style="border-right:6px solid #2a7a3a">
+<h2 style="margin:0 0 6px;color:#1f3a5f"><span class="ar">جرّب أداة دمج الشيتات دلوقتي، من غير تنزيل</span><span class="en">Try the merge tool right now, no download</span></h2>
+<p class="ar">نسخة ويب من أداة «دمج الشيتات» بتشتغل جوه المتصفح: اضغط زر البيانات التجريبية وتشوف الجدول المدمج وملخص كل فرع والإجمالي على طول، أو ارفع ملف إكسل من عندك وتنزّل التقرير. الملف بيتقرأ جوه المتصفح بس، مفيش رفع على أي سيرفر.</p>
+<p class="en">A browser version of the merge tool: click the demo-data button to see the merged table, the per-branch summary and the total instantly, or upload your own Excel file and download the report. The file is read in the browser only; nothing is uploaded to a server.</p>
+<p><a class="btn" href="demo/merge-sheets/"><span class="ar">افتح الديمو التفاعلي</span><span class="en">Open the live demo</span></a></p>
+<p class="limit"><span class="ar">نفس منطق النسخة اللي بالبايثون، وحدودها مكتوبة على الصفحة.</span><span class="en">Same logic as the Python version, with its limits written on the page.</span></p>
+</section>
+<section class="note" style="border-right:6px solid #2a7a3a">
 <h2 style="margin:0 0 6px;color:#1f3a5f"><span class="ar">نماذج مستندات جاهزة (ملفات إكسل)</span><span class="en">Ready documents (Excel files)</span></h2>
 <p class="ar">نموذجان جاهزان للتسليم أو للبيع كمنتج رقمي: قالب فاتورة وعرض سعر، وسجل حضور وانصراف بيحسب الساعات. الاتنين عربي من اليمين للشمال، بمعادلات جاهزة، وفيهم شيت «تعليمات» جوه الملف، والبيانات اللي فيهم تجريبية.</p>
 <p class="en">Two finished Excel documents, ready to deliver or sell as a digital product: an invoice and quote template, and an attendance log that calculates hours. Both are Arabic RTL with working formulas and a built-in instructions sheet. The data inside is demo data.</p>
@@ -64,7 +71,7 @@ html[dir=rtl] .en{display:none}html[dir=ltr] .ar{display:none}
 <p class="tested"><span class="en">Result on the sample: 14 rows in, 14 merged, grand total 722, matching the independently computed total.</span></p>
 <p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Reads 4 columns only: date, item, qty, price.</span></p>
 <pre dir="ltr">python merge_sheets.py sample_branches.xlsx my_merged_report.xlsx</pre>
-<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/merge_sheets"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<a class="btn" href="demo/merge-sheets/" style="margin-inline-end:8px"><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in the browser</span></a><a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/merge_sheets"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
 <article class="card"><h3><span class="ar">تنظيف المبيعات وتقرير شهري</span><span class="en">Sales cleaning and monthly report</span></h3>
 <p class="ar">تصحيح السعر والكمية المبدلين بالاعتماد على قائمة الأسعار، واستبعاد الفواتير غير المدفوعة، وعمل تقرير شهري.</p><p class="en">Fix swapped price/quantity cells using the allowed price list, drop unpaid invoices, and build a monthly report.</p>
 <img src="assets/sales_report.png" alt="before and after, demo data" loading="lazy"><img src="assets/sales_report.gif" alt="terminal demo" loading="lazy">
