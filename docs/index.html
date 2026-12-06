@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Excel and data automation tools | أدوات أتمتة إكسل والبيانات</title>
-<meta name="description" content="Six tested Python tools for spreadsheet jobs. Demo data only.">
+<title>Automation and data tools | أدوات أتمتة البيانات والعملاء</title>
+<meta name="description" content="Eight tested Python demo tools for automation and spreadsheet jobs. Demo data only.">
 <style>
 :root{--ink:#17202a;--bg:#f4f6fa;--brand:#1f3a5f;--accent:#2a7a3a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
@@ -19,11 +19,25 @@ footer{text-align:center;padding:24px;color:#556}
 html[dir=rtl] .en{display:none}html[dir=ltr] .ar{display:none}
 </style></head><body>
 <header><div class="lang"><button onclick="t()">AR / EN</button></div>
-<h1><span class="ar">أدوات أتمتة إكسل والبيانات</span><span class="en">Excel and data automation tools</span></h1>
-<p class="ar">ست أدوات بايثون صغيرة ومجربة لأشغال إكسل: دمج، تنظيف، تقسيم، تحويل جداول، ساعات عمل، ومطابقة كشوف.</p>
-<p class="en">Six small, tested Python tools for spreadsheet work: merge, clean, split, convert tables, hours reports and reconciliation.</p>
+<h1><span class="ar">أدوات الأتمتة والبيانات</span><span class="en">Automation and data tools</span></h1>
+<p class="ar">ثماني أدوات بايثون صغيرة ومجربة: أتمتة استقبال العملاء، بوت واتساب للطلبات، وست أدوات إكسل: دمج، تنظيف، تقسيم، تحويل جداول، ساعات عمل، ومطابقة كشوف.</p>
+<p class="en">Eight small, tested Python tools: lead routing, a WhatsApp order bot, and six spreadsheet tools for merging, cleaning, splitting, converting tables, hours reports and reconciliation.</p>
 <span class="badge"><span class="ar">كل البيانات هنا تجريبية، مفيش بيانات عملاء</span><span class="en">All data here is demo data. No client data.</span></span></header>
 <main><section class="grid">
+<article class="card"><h3><span class="ar">أتمتة استقبال العملاء (بخطوات Zap)</span><span class="en">Lead routing automation (Zap-style)</span></h3>
+<p class="ar">استقبال طلبات النموذج، حذف المكرر والسجلات الناقصة، تنظيف البيانات، وبعدها إضافة العميل لجدول CRM وتجهيز أول رد وإنشاء مهمة متابعة.</p><p class="en">Take form submissions, drop duplicates and incomplete rows, clean the data, then append the lead to a CRM sheet, render the first reply and create a follow-up task.</p>
+<img src="assets/lead_routing_automation.png" alt="before and after, demo data" loading="lazy"><img src="assets/lead_routing_automation.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 16 rows in, 10 leads out, 6 dropped (2 test, 1 missing name, 1 missing phone, 2 duplicates).</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Runs the steps locally; it does not call Zapier or Make.</span></p>
+<pre dir="ltr">python lead_routing.py sample_form_submissions.csv crm_out.xlsx</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/lead_routing_automation"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
+<article class="card"><h3><span class="ar">بوت واتساب للطلبات</span><span class="en">WhatsApp order bot</span></h3>
+<p class="ar">بوت يرد على أسئلة العملاء المتكررة، يسجّل الطلبات ويحسب الإجمالي، ويحوّل الشات لموظف عند الشكوى أو لما يحتاج تدخل بشري.</p><p class="en">A bot that answers repeat customer questions, captures orders and totals, and hands the chat to a human on a complaint or when it needs help.</p>
+<img src="assets/whatsapp_order_bot.png" alt="before and after, demo data" loading="lazy"><img src="assets/whatsapp_order_bot.gif" alt="terminal demo" loading="lazy">
+<p class="tested"><span class="en">Result on the sample: 13 messages from 4 contacts, 13 replies, 2 orders totalling 820, 1 handoff.</span></p>
+<p class="limit"><span class="ar">حدود: راجع README الأداة.</span><span class="en">Limit: Replays a file of messages; it does not connect to WhatsApp (that needs a Meta developer account).</span></p>
+<pre dir="ltr">python whatsapp_bot.py sample_conversations.txt prices.csv</pre>
+<a class="btn" href="https://github.com/mohamed-ehab-py/excel-data-automation-tools/tree/main/whatsapp_order_bot"><span class="ar">افتح الكود والملفات التجريبية</span><span class="en">Open code and sample files</span></a></article>
 <article class="card"><h3><span class="ar">دمج الشيتات</span><span class="en">Merge sheets</span></h3>
 <p class="ar">دمج شيتات كتير (ترتيب الأعمدة أو لغة العناوين مختلفة) في جدول واحد نظيف مع ملخص لكل فرع.</p><p class="en">Merge many sheets (different column order, English or Arabic headers) into one clean table plus a per-branch summary.</p>
 <img src="assets/merge_sheets.png" alt="before and after, demo data" loading="lazy"><img src="assets/merge_sheets.gif" alt="terminal demo" loading="lazy">

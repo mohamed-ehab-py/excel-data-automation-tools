@@ -1,0 +1,8 @@
+run log - lead routing
+input file: sample_form_submissions.csv
+rows in: 16
+leads created: 10
+dropped: 6 (duplicate=2, missing name=1, missing or invalid phone=1, test row=2)
+messages rendered: 10
+follow-up tasks: 10
+cities: Cairo=4, Alexandria=3, Giza=3

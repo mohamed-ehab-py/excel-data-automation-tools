@@ -1,6 +1,6 @@
-# Excel and data automation tools (Python)
+# Automation and data tools (Python)
 
-Six small Python tools for common spreadsheet jobs. Each one has sample input, the output it produced, a before/after image, a short terminal demo, and a README in English and Arabic.
+Eight small Python tools: two automation demos and six spreadsheet jobs. Each one has sample input, the output it produced, a before/after image, a short terminal demo, and a README in English and Arabic.
 
 Maintainer: Mohamed Ehab (`mohamed-ehab-py`). Live page: https://mohamed-ehab-py.github.io/excel-data-automation-tools/
 
@@ -8,6 +8,8 @@ Maintainer: Mohamed Ehab (`mohamed-ehab-py`). Live page: https://mohamed-ehab-py
 
 | Tool | What it does |
 |---|---|
+| [Lead routing automation (Zap-style)](lead_routing_automation) | Take form submissions, drop duplicates and incomplete rows, then append the lead to a CRM sheet, render the first reply and set a follow-up task. |
+| [WhatsApp order bot](whatsapp_order_bot) | Answer repeat customer questions, capture orders with totals, and hand the chat to a human when it should. |
 | [Merge sheets](merge_sheets) | Merge many sheets (different column order, English or Arabic headers) into one clean table plus a per-branch summary. |
 | [Sales cleaning and monthly report](sales_report) | Fix swapped price/quantity cells using the allowed price list, drop unpaid invoices, and build a monthly report. |
 | [Split a file by column](split_by_column) | Split one sheet into a separate Excel file for each value of a column (department, branch, client). |
@@ -26,9 +28,9 @@ python sales_report.py sample_sales.xlsx my_report.xlsx
 
 <div dir="rtl">
 
-# أدوات بايثون لأعمال إكسل والبيانات
+# أدوات الأتمتة والبيانات
 
-ست أدوات صغيرة لأشغال إكسل الشائعة. كل أداة معاها ملف تجريبي، والناتج اللي طلع منه، صورة قبل وبعد، فيديو قصير للتشغيل، وشرح بالعربي والانجليزي.
+ثماني أدوات صغيرة: عرضان لأتمتة العمل، وست أدوات لأشغال إكسل الشائعة. كل أداة معاها ملف تجريبي، والناتج اللي طلع منه، صورة قبل وبعد، فيديو قصير للتشغيل، وشرح بالعربي والانجليزي.
 
 **كل البيانات هنا بيانات تجريبية متولدة للاختبار. مفيش بيانات عملاء.** كل أداة اتجربت على ملفاتها وقورنت بنتيجة محسوبة بشكل مستقل. الحدود مكتوبة في README كل أداة.
 
