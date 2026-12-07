@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تنظيف المبيعات وتقرير شهري — أداة تجريبية تشتغل في المتصفح</title>
+<meta name="description" content="أداة تجريبية بتصلّح السعر والكمية المبدولين في شيت المبيعات، وتشيل الفواتير غير المدفوعة، وتطلّع تقرير شهري. بتشتغل جوه المتصفح. بيانات تجريبية.">
+<style>
+:root{--ink:#17202a;--bg:#f4f6fa;--brand:#1f3a5f;--accent:#2a7a3a;--warn:#6b5200;--line:#dde2ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#1f3a5f,#2b5a8a);color:#fff;padding:40px 20px 34px;text-align:center}
+header h1{margin:0 0 10px;font-size:clamp(22px,4.4vw,36px);line-height:1.35}
+header p{margin:6px auto;max-width:780px;opacity:.95;font-size:16px}
+.badge{display:inline-block;background:#fff3cd;color:var(--warn);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.sig{margin-top:14px;font-size:13px;opacity:.8}
+main{max-width:1080px;margin:0 auto;padding:26px 16px 10px}
+.panel{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px #0001;margin-bottom:20px}
+.panel h2{margin:0 0 12px;font-size:19px;color:var(--brand)}
+.panel h3{margin:18px 0 8px;font-size:15px;color:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:#17304f}
+.btn.ghost{background:#eef2f8;color:var(--brand);border:1px solid var(--line)}
+.btn.dl{background:var(--accent);color:#fff;margin-top:16px}.btn.dl:hover{background:#22632f}
+.hint{color:#5b6775;font-size:14px;margin:12px 0 0}
+.file-meta{margin:10px 0 0;font-size:14px;color:var(--brand);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:6px 0 4px}
+.stat{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px;color:var(--brand);line-height:1.3;direction:ltr;text-align:right}
+.stat span{font-size:13px;color:#5b6775}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:420px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid #eef1f6;text-align:right;white-space:nowrap}
+thead th{position:sticky;top:0;background:#f0f4fa;color:var(--brand);font-size:13px;z-index:1}
+tbody tr:nth-child(even){background:#fafbfe}
+td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#5b6775;margin:8px 0 0}
+.limits{border-right:6px solid var(--warn)}
+.limits ul{margin:8px 0 0;padding-inline-start:20px}
+.limits li{margin-bottom:6px;font-size:15px}
+.limits b{color:var(--brand)}
+footer{text-align:center;padding:22px;color:#556;font-size:13px}
+footer a{color:var(--brand)}
+.ok{color:var(--accent);font-weight:600}
+.warnbox{background:#fff8e6;border:1px solid #f0d9a0;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;color:#6b5200}
+@media (max-width:560px){.stat b{font-size:20px}main{padding:14px 8px 6px}.panel{padding:14px 10px}th,td{padding:5px 4px;font-size:11.5px}.table-wrap{max-height:360px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">نسخة تجريبية — كل البيانات وهمية</div>
+  <h1>تنظيف المبيعات وتقرير شهري</h1>
+  <p>بتاخد شيت مبيعات فيه أخطاء شائعة (السعر والكمية مبدولين، وفواتير مش مدفوعة)، وبتصلّح اللي تعرفه من قائمة الأسعار، وبتطلّع تقرير بالكمية المباعة لكل صنف عند كل سعر في كل شهر. اللي مش مفهوم بيروح شيت «مراجعة» بدل التخمين.</p>
+  <div class="sig">أدوات الأتمتة والبيانات · Mohamed Ehab</div>
+</header>
+<main>
+  <section class="panel">
+    <h2>1) اختار البيانات</h2>
+    <div class="actions">
+      <button id="btnSample" class="btn primary" type="button">جرّب على البيانات التجريبية (40 صف)</button>
+      <label class="btn ghost" for="fileInput">ارفع ملف إكسل من عندك</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <p class="hint">الملف التجريبي فيه شيت <b>Sales</b> (التاريخ، الصنف، الكمية، السعر، حالة الفاتورة) وشيت <b>Prices</b> بالأسعار المسموحة لكل صنف. فيه 10 صفوف السعر والكمية فيهم مبدولين، و2 فواتير مش مدفوعة.</p>
+    <p id="fileMeta" class="file-meta"></p>
+  </section>
+
+  <section class="panel" id="results" hidden>
+    <h2>2) النتيجة</h2>
+    <p class="note" id="sourceLine"></p>
+    <div class="stats">
+      <div class="stat"><b id="sIn">0</b><span>صفوف دخلت</span></div>
+      <div class="stat"><b id="sRemoved">0</b><span>فواتير مش مدفوعة اتشالت</span></div>
+      <div class="stat"><b id="sFixed">0</b><span>صفوف اتصلحت</span></div>
+      <div class="stat"><b id="sReview">0</b><span>صفوف للمراجعة</span></div>
+      <div class="stat"><b id="sLines">0</b><span>سطور التقرير</span></div>
+      <div class="stat"><b id="sQty">0</b><span>إجمالي الكمية</span></div>
+    </div>
+
+    <h3>تقرير الشهر</h3>
+    <div id="reportTable"></div>
+
+    <h3>الصفوف اللي اتصلحت</h3>
+    <div id="fixedTable"></div>
+    <p class="note">كل صف هنا السعر والكمية فيه كانوا مبدولين، والاتنين بقوا في مكانهم الصح بناءً على قائمة الأسعار.</p>
+
+    <div id="reviewBox" hidden>
+      <h3>صفوف محتاجة مراجعة بشرية</h3>
+      <div id="reviewTable"></div>
+      <p class="note">الأداة مش بتخمّن: الصفوف دي سعرها وكميتها مش في قائمة الأسعار، فسايباها لك.</p>
+    </div>
+
+    <button id="btnDownload" class="btn dl" type="button">نزّل التقرير (xlsx)</button>
+    <p class="note">الملف اللي بيتنزّل فيه شيت <b>Report</b> (التقرير)، وشيت <b>Fixed</b> (اللي اتصلح)، وشيت <b>Review</b> لو فيه صفوف محتاجة مراجعة.</p>
+  </section>
+
+  <section class="panel limits">
+    <h2>حدود الأداة (بصراحة)</h2>
+    <ul>
+      <li><b>لازم قائمة أسعار.</b> التصحيح بيقوم على إن السعر المسموح للصنف معروف. من غير القائمة الأداة مش هتعرف إن الصف مبدول.</li>
+      <li><b>لو الكمية بالصدفة تساوي السعر،</b> التبديل ممكن يعدي من غير ما يتعرف.</li>
+      <li><b>أربع أعمدة أساسية:</b> التاريخ، الصنف، الكمية، السعر، وحالة الفاتورة. أي عمود تاني مش داخل في التقرير.</li>
+      <li><b>المدفوع بس:</b> الفواتير اللي حالتها مش «paid» بتتشال من التقرير وتظهر في العدّ.</li>
+      <li><b>اتجربت على بيانات تجريبية بس،</b> مش على بيانات عميل حقيقي. راجع النتيجة قبل ما تعتمدها.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>أداة تجريبية من Mohamed Ehab · البيانات اللي بتشوفها وهمية · الكود والملفات التجريبية على <a href="https://github.com/mohamed-ehab-py/excel-data-automation-tools" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="../xlsx.full.min.js"></script>
+<script>
+/* Sales cleaning core: same rules as sales_report.py.
+   Input: the Sales sheet rows and the Prices sheet rows (first row = headers).
+   Output: monthly qty sold per item per price, the rows it fixed, and the rows it could not explain. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.SalesCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  var ALIASES = {
+    date: 'date', 'التاريخ': 'date', 'تاريخ': 'date',
+    item: 'item', 'الصنف': 'item', 'صنف': 'item', 'المنتج': 'item',
+    qty: 'qty', quantity: 'qty', 'الكمية': 'qty', 'كمية': 'qty',
+    price: 'price', 'السعر': 'price', 'سعر': 'price',
+    invoice_status: 'status', status: 'status', 'الحالة': 'status', 'حالة الدفع': 'status'
+  };
+  var VALID = { paid: true, 'مدفوعة': true, 'مدفوع': true };
+
+  function norm(v) { return String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' '); }
+
+  function num(v) {
+    if (v === null || v === undefined || v === '') return null;
+    if (typeof v === 'number') return isFinite(v) ? v : null;
+    var s = String(v).trim()
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[,\u066C\u060C\s]/g, '');
+    if (s === '') return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function isoDate(v) {
+    if (v == null || v === '') return '';
+    if (v instanceof Date && !isNaN(v.getTime())) return v.getFullYear() + '-' + pad2(v.getMonth() + 1) + '-' + pad2(v.getDate());
+    return String(v).trim();
+  }
+
+  function monthOf(v) {
+    var s = isoDate(v);
+    var m = /^(\d{4})-(\d{2})/.exec(s);
+    if (m) return m[1] + '-' + m[2];
+    var m2 = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+    if (m2) return m2[3] + '-' + m2[2];
+    return s.slice(0, 7);
+  }
+
+  function columns(header) {
+    return (header || []).map(function (h) { return ALIASES[norm(h)] || null; });
+  }
+
+  function rowsToObjects(rows) {
+    var cols = columns(rows[0]);
+    var out = [];
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i] || [];
+      if (!r.some(function (v) { return v !== null && v !== undefined && String(v).trim() !== ''; })) continue;
+      var d = {};
+      for (var c = 0; c < cols.length; c++) if (cols[c]) d[cols[c]] = r[c];
+      d._row = i + 1;
+      out.push(d);
+    }
+    return out;
+  }
+
+  function cleanSales(salesRows, priceRows) {
+    var rows = rowsToObjects(salesRows);
+    var prices = rowsToObjects(priceRows);
+    var known = {};
+    prices.forEach(function (p) {
+      var it = p.item == null ? '' : String(p.item).trim();
+      var price = num(p.price);
+      if (price === null) return;
+      (known[it] = known[it] || {})[price] = true;
+    });
+
+    var removedRows = [], ok = [];
+    rows.forEach(function (r) {
+      var st = norm(r.status);
+      if (VALID[st]) ok.push(r); else removedRows.push(r);
+    });
+
+    var report = {}, fixed = [], review = [];
+    ok.forEach(function (r) {
+      var item = r.item == null ? '' : String(r.item).trim();
+      var qty = num(r.qty), price = num(r.price);
+      var list = known[item] || {};
+      if (qty === null || price === null) { review.push({ date: isoDate(r.date), item: item, qty: r.qty, price: r.price, reason: 'الكمية أو السعر مش رقم' }); return; }
+      if (!list[price]) {
+        if (list[qty]) {
+          fixed.push({ date: isoDate(r.date), item: item, qty_was: qty, price_was: price, qty: price, price: qty });
+          var t = qty; qty = price; price = t;
+        } else {
+          review.push({ date: isoDate(r.date), item: item, qty: qty, price: price, reason: 'السعر ولا الكمية في قائمة الأسعار' });
+          return;
+        }
+      }
+      var key = monthOf(r.date) + '|' + item + '|' + price;
+      if (!report[key]) report[key] = { month: monthOf(r.date), item: item, price: price, qty_sold: 0 };
+      report[key].qty_sold += qty;
+    });
+
+    var lines = Object.keys(report).map(function (k) { return report[k]; });
+    lines.sort(function (a, b) {
+      if (a.month !== b.month) return a.month < b.month ? -1 : 1;
+      if (a.item !== b.item) return a.item < b.item ? -1 : 1;
+      return a.price - b.price;
+    });
+    var totalQty = lines.reduce(function (s, l) { return s + l.qty_sold; }, 0);
+
+    return {
+      rowsIn: rows.length, removed: removedRows.length, removedRows: removedRows,
+      fixed: fixed, review: review, report: lines, reportLines: lines.length,
+      totalQty: Math.round(totalQty * 100) / 100, items: Object.keys(known).length
+    };
+  }
+
+  return { cleanSales: cleanSales, num: num, isoDate: isoDate, monthOf: monthOf };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var SAMPLES = {"sales": [["date", "item", "qty", "price", "invoice_status"], ["2026-01-17", "Folders", 3, 5, "paid"], ["2026-01-13", "Folders", 5, 4, "paid"], ["2026-03-12", "Notebooks", 4, 30, "paid"], ["2026-01-11", "Folders", 6, 1, "paid"], ["2026-03-14", "Pens", 1, 12, "paid"], ["2026-03-19", "Notebooks", 4, 30, "paid"], ["2026-01-13", "Notebooks", 1, 25, "paid"], ["2026-03-16", "Notebooks", 4, 30, "paid"], ["2026-03-10", "Folders", 2, 6, "paid"], ["2026-03-19", "Folders", 3, 5, "paid"], ["2026-03-11", "Folders", 3, 5, "paid"], ["2026-03-16", "Notebooks", 3, 25, "paid"], ["2026-01-10", "Notebooks", 4, 30, "paid"], ["2026-01-10", "Notebooks", 3, 30, "paid"], ["2026-01-14", "Pens", 2, 10, "paid"], ["2026-01-12", "Folders", 3, 5, "paid"], ["2026-02-19", "Notebooks", 4, 30, "paid"], ["2026-01-13", "Folders", 4, 6, "paid"], ["2026-02-16", "Notebooks", 3, 30, "cancelled"], ["2026-03-12", "Notebooks", 25, 4, "paid"], ["2026-03-15", "Notebooks", 3, 30, "paid"], ["2026-02-10", "Folders", 1, 6, "paid"], ["2026-02-15", "Folders", 6, 3, "paid"], ["2026-01-16", "Notebooks", 30, 3, "paid"], ["2026-01-14", "Folders", 3, 5, "paid"], ["2026-01-15", "Folders", 1, 6, "cancelled"], ["2026-02-12", "Folders", 5, 4, "paid"], ["2026-03-11", "Folders", 5, 4, "paid"], ["2026-01-11", "Notebooks", 3, 25, "paid"], ["2026-02-14", "Folders", 4, 5, "paid"], ["2026-03-10", "Notebooks", 4, 30, "paid"], ["2026-01-19", "Pens", 4, 10, "paid"], ["2026-02-18", "Folders", 1, 5, "paid"], ["2026-03-14", "Notebooks", 25, 1, "paid"], ["2026-01-16", "Pens", 2, 10, "paid"], ["2026-01-13", "Notebooks", 2, 25, "paid"], ["2026-03-19", "Folders", 6, 1, "paid"], ["2026-01-13", "Notebooks", 30, 1, "paid"], ["2026-01-12", "Pens", 3, 10, "paid"], ["2026-01-13", "Notebooks", 1, 30, "paid"]], "prices": [["item", "price"], ["Pens", 10], ["Pens", 12], ["Notebooks", 25], ["Notebooks", 30], ["Folders", 5], ["Folders", 6]]};
+  var state = { result: null, name: '' };
+  var $ = function (id) { return document.getElementById(id); };
+  function fmt(n) { if (n === null || n === undefined || n === '') return '—'; var r = Math.round(n * 100) / 100; return r.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
+  function table(headers, rows, numericFrom) {
+    var wrap = el('div', 'table-wrap'), t = el('table'), thead = el('thead'), tr = el('tr');
+    headers.forEach(function (h) { tr.appendChild(el('th', null, h)); });
+    thead.appendChild(tr); t.appendChild(thead);
+    var tb = el('tbody');
+    rows.forEach(function (r) { var row = el('tr'); r.forEach(function (v, i) { row.appendChild(el('td', i >= numericFrom ? 'num' : null, v)); }); tb.appendChild(row); });
+    t.appendChild(tb); wrap.appendChild(t); return wrap;
+  }
+  function render(res, label) {
+    state.result = res; state.name = label;
+    $('results').hidden = false;
+    $('sourceLine').textContent = 'المصدر: ' + label;
+    $('sIn').textContent = fmt(res.rowsIn);
+    $('sRemoved').textContent = fmt(res.removed);
+    $('sFixed').textContent = fmt(res.fixed.length);
+    $('sReview').textContent = fmt(res.review.length);
+    $('sLines').textContent = fmt(res.reportLines);
+    $('sQty').textContent = fmt(res.totalQty);
+
+    $('reportTable').innerHTML = '';
+    $('reportTable').appendChild(table(['الشهر', 'الصنف', 'السعر', 'الكمية المباعة'],
+      res.report.map(function (r) { return [r.month, r.item, fmt(r.price), fmt(r.qty_sold)]; }), 2));
+
+    $('fixedTable').innerHTML = '';
+    if (res.fixed.length) {
+      $('fixedTable').appendChild(table(['التاريخ', 'الصنف', 'الكمية (كانت)', 'السعر (كان)', 'الكمية (بقت)', 'السعر (بقى)'],
+        res.fixed.map(function (f) { return [f.date, f.item, fmt(f.qty_was), fmt(f.price_was), fmt(f.qty), fmt(f.price)]; }), 2));
+    } else {
+      $('fixedTable').appendChild(el('p', 'note', 'مفيش صفوف محتاجة تصحيح في البيانات دي.'));
+    }
+
+    var rb = $('reviewBox');
+    if (res.review.length) {
+      rb.hidden = false;
+      $('reviewTable').innerHTML = '';
+      $('reviewTable').appendChild(table(['التاريخ', 'الصنف', 'الكمية', 'السعر', 'السبب'],
+        res.review.map(function (r) { return [r.date, r.item, fmt(r.qty), fmt(r.price), r.reason || 'مش مفهوم']; }), 2));
+    } else { rb.hidden = true; }
+
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function readWorkbook(data) {
+    var wb = XLSX.read(data, { type: 'array', cellDates: true });
+    var out = {};
+    wb.SheetNames.forEach(function (n) {
+      out[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, blankrows: true, defval: null });
+    });
+    return out;
+  }
+  function pickSalesSheet(sheets) {
+    var names = Object.keys(sheets);
+    var exact = names.filter(function (n) { return /^sales$/i.test(n.trim()) || n.trim() === 'مبيعات'; })[0];
+    if (exact) return sheets[exact];
+    var found = null;
+    names.forEach(function (n) {
+      var hdr = (sheets[n][0] || []).map(function (h) { return String(h || '').toLowerCase(); });
+      var has = hdr.some(function (h) { return /qty|quantity|الكمية/.test(h); }) && hdr.some(function (h) { return /price|السعر/.test(h); });
+      if (has && !found) found = sheets[n];
+    });
+    return found;
+  }
+  function pickPricesSheet(sheets) {
+    var names = Object.keys(sheets);
+    var exact = names.filter(function (n) { return /^prices$/i.test(n.trim()) || n.trim() === 'أسعار'; })[0];
+    return exact ? sheets[exact] : null;
+  }
+  function download() {
+    var r = state.result; if (!r) return;
+    var wb = XLSX.utils.book_new();
+    var rep = [['month', 'item', 'price', 'qty_sold']].concat(r.report.map(function (x) { return [x.month, x.item, x.price, x.qty_sold]; }));
+    var fix = [['date', 'item', 'qty_was', 'price_was', 'qty_now', 'price_now']].concat(r.fixed.map(function (x) { return [x.date, x.item, x.qty_was, x.price_was, x.qty, x.price]; }));
+    var rev = [['date', 'item', 'qty', 'price', 'reason']].concat(r.review.map(function (x) { return [x.date, x.item, x.qty, x.price, x.reason || '']; }));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rep), 'Report');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(fix), 'Fixed');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rev), 'Review');
+    XLSX.writeFile(wb, 'sales-report.xlsx');
+  }
+  function handleFile(file) {
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { $('fileMeta').textContent = 'الملف أكبر من 5 ميجا، النسخة التجريبية بتقرأ لحد 5 ميجا.'; return; }
+    $('fileMeta').textContent = 'بقرأ: ' + file.name + '…';
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        var sheets = readWorkbook(new Uint8Array(e.target.result));
+        var sales = pickSalesSheet(sheets);
+        if (!sales) { $('fileMeta').textContent = 'مفيش شيت فيه أعمدة الكمية والسعر. متأكد إن ده ملف المبيعات؟'; return; }
+        var prices = pickPricesSheet(sheets);
+        var usedPrices = prices ? 'قائمة الأسعار اللي في الملف' : 'قائمة الأسعار التجريبية (الملف مفيهوش شيت Prices)';
+        $('fileMeta').textContent = 'الملف اتقرأ جوه المتصفح: ' + file.name + ' — ' + usedPrices;
+        render(SalesCore.cleanSales(sales, prices || SAMPLES.prices), file.name);
+      } catch (err) { $('fileMeta').textContent = 'مش عارف أقرا الملف ده. متأكد إنه إكسل؟'; }
+    };
+    reader.onerror = function () { $('fileMeta').textContent = 'حصلت مشكلة في قراءة الملف.'; };
+    reader.readAsArrayBuffer(file);
+  }
+  $('btnSample').addEventListener('click', function () { $('fileMeta').textContent = ''; render(SalesCore.cleanSales(SAMPLES.sales, SAMPLES.prices), 'البيانات التجريبية (40 صف)'); });
+  $('fileInput').addEventListener('change', function (e) { handleFile(e.target.files && e.target.files[0]); });
+  $('btnDownload').addEventListener('click', download);
+  if (new URLSearchParams(location.search).get('sample') === '1') $('btnSample').click();
+  window.__demo = { state: state, runSample: function () { $('btnSample').click(); return state.result; } };
+})();
+</script>
+</body>
+</html>
