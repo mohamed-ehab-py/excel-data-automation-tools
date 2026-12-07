@@ -30,6 +30,28 @@ html[dir=rtl] .en{display:none}html[dir=ltr] .ar{display:none}
 <p><a class="btn" href="demo/merge-sheets/"><span class="ar">افتح الديمو التفاعلي</span><span class="en">Open the live demo</span></a></p>
 <p class="limit"><span class="ar">نفس منطق النسخة اللي بالبايثون، وحدودها مكتوبة على الصفحة.</span><span class="en">Same logic as the Python version, with its limits written on the page.</span></p>
 </section>
+<section class="note">
+<h2 style="margin:0 0 10px;color:#1f3a5f"><span class="ar">ديموات تانية بتشتغل في المتصفح</span><span class="en">More demos that run in the browser</span></h2>
+<p class="ar">تلات أدوات تانية بنفس الفكرة: بتفتح، تضغط زر البيانات التجريبية، وتشوف النتيجة قدامك من غير تحميل ولا تسجيل. الملفات بتتقرأ جوه المتصفح بس.</p>
+<p class="en">Three more tools in the same shape: open, click the demo-data button, see the result with no download and no signup. Files are read in the browser only.</p>
+<div class="grid">
+<article class="card"><h3><span class="ar">تنظيف المبيعات وتقرير شهري</span><span class="en">Sales cleaning and monthly report</span></h3>
+<p class="ar">تصحيح السعر والكمية المبدولين من قائمة الأسعار، شيل الفواتير غير المدفوعة، وتقرير بالكمية المباعة لكل صنف عند كل سعر في كل شهر. الصفوف اللي مش مفهومة بتروح «مراجعة» بدل التخمين.</p>
+<p class="en">Fixes swapped price/quantity from the allowed price list, drops unpaid invoices, and reports qty sold per item per price per month. Rows it cannot explain go to a review sheet instead of being guessed.</p>
+<p class="tested"><span class="ar">على البيانات التجريبية: 40 صف ← 10 صفوف اتصلحت، 2 اتشالوا، 13 سطر تقرير، إجمالي 105.</span><span class="en">On the sample: 40 rows, 10 fixed, 2 dropped, 13 report lines, total 105.</span></p>
+<a class="btn" href="demo/sales-report/"><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in the browser</span></a></article>
+<article class="card"><h3><span class="ar">مطابقة كشف البنك مع الدفتر</span><span class="en">Reconcile bank statement with ledger</span></h3>
+<p class="ar">مقارنة قايمتين حركات: المتطابق، ونفس المرجع بمبلغ مختلف، والموجود في جهة واحدة بس. مفيش تعديل في أي ملف من الاتنين.</p>
+<p class="en">Compares two lists of transactions: matched, same reference with a different amount, and rows on one side only. Nothing is changed in the input files.</p>
+<p class="tested"><span class="ar">على البيانات التجريبية: 40 و39 حركة ← 33 متطابقة، 3 فروق مبالغ، 4 و3 في جهة واحدة.</span><span class="en">On the sample: 40 and 39 rows, 33 matched, 3 amount differences, 4 and 3 on one side only.</span></p>
+<a class="btn" href="demo/reconcile/"><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in the browser</span></a></article>
+<article class="card"><h3><span class="ar">تقسيم ملف حسب عمود</span><span class="en">Split a file by column</span></h3>
+<p class="ar">شيت واحد بيتقسّم لمجموعات حسب قيمة عمود (قسم، فرع، عميل)، والخلايا الفاضية بتروح مجموعة blank. تختار العمود من أعمدة ملفك.</p>
+<p class="en">One sheet split into groups by a column's value (department, branch, client); empty cells go to a blank group. Pick the column from your own file.</p>
+<p class="tested"><span class="ar">على البيانات التجريبية: 30 صف ← 4 مجموعات (IT 9، HR 7، Sales 10، blank 4).</span><span class="en">On the sample: 30 rows, 4 groups (IT 9, HR 7, Sales 10, blank 4).</span></p>
+<a class="btn" href="demo/split-by-column/"><span class="ar">جرّبها في المتصفح</span><span class="en">Try it in the browser</span></a></article>
+</div>
+</section>
 <section class="note" style="border-right:6px solid #2a7a3a">
 <h2 style="margin:0 0 6px;color:#1f3a5f"><span class="ar">نماذج مستندات جاهزة (ملفات إكسل)</span><span class="en">Ready documents (Excel files)</span></h2>
 <p class="ar">نموذجان جاهزان للتسليم أو للبيع كمنتج رقمي: قالب فاتورة وعرض سعر، وسجل حضور وانصراف بيحسب الساعات. الاتنين عربي من اليمين للشمال، بمعادلات جاهزة، وفيهم شيت «تعليمات» جوه الملف، والبيانات اللي فيهم تجريبية.</p>
