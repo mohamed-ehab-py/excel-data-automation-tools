@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيت جدول كميات BOQ — مكتبة الشيتات</title>
+<meta name="description" content="شيت إكسل عربي جاهز لجدول كميات BOQ للمكاتب الهندسية والمقاولين: بنود ووحدات وكميات ومعدلات، إجمالي بمعادلة، ونسبة احتياطي وإجمالي نهائي في ملخص تلقائي. معادلات بس، بدون ماكرو.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="شيت جدول كميات BOQ — مكتبة الشيتات">
+<meta property="og:description" content="جدول كميات عربي جاهز بمعادلات: إجمالي كل بند، ونسبة احتياطي، وإجمالي نهائي. دفع فودافون كاش واسترجاع ٧ أيام.">
+<meta property="og:image" content="https://mohamed-ehab-py.github.io/excel-data-automation-tools/excel-templates/boq-card.jpg">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--purple:#6b21a8;--teal:#0f766e;--line:#e5e7eb;--soft:#f9fafb;--amber:#92400e;--amberbg:#fffbeb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.9}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(180deg,#f0fdfa,#fff);border-bottom:1px solid var(--line);padding:30px 0 24px}
+  header h1{color:var(--purple);font-size:29px;margin:0 0 8px}
+  header p{margin:0;color:var(--muted);font-size:17px;max-width:680px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:600}
+  h2{color:var(--purple);font-size:23px;border-bottom:2px solid var(--line);padding-bottom:6px;margin:34px 0 14px}
+  h3{color:var(--ink);font-size:17.5px;margin:18px 0 4px}
+  p{margin:10px 0}
+  ul,ol{padding-right:22px;margin:10px 0}
+  li{margin:6px 0}
+  img{max-width:100%;border:1px solid #d5dce4;border-radius:10px;display:block}
+  .shot{margin:14px 0 6px}
+  .caption{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+  table.prev{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  table.prev th{background:#065f46;color:#fff;padding:7px 6px;font-weight:700}
+  table.prev td{border:1px solid var(--line);padding:6px;text-align:center}
+  table.prev td.d{text-align:right}
+  table.prev tr.sum td{background:#f0fdfa;font-weight:700;color:#065f46}
+  .buy{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+  .plan{flex:1 1 220px;border:2px solid var(--line);border-radius:12px;padding:16px}
+  .plan h3{margin:0 0 4px;font-size:18px}
+  .plan .sub{margin:0 0 8px;color:var(--muted);font-size:14px}
+  .plan .price{margin:0;font-size:26px;font-weight:700;color:var(--teal)}
+  .plan .price span{font-size:15px}
+  .cta{text-align:center;margin:26px 0}
+  .cta a{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-size:19px;font-weight:700;padding:14px 34px;border-radius:10px}
+  .note{background:var(--soft);border-radius:10px;padding:12px 16px;font-size:15px}
+  .warn{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:15px;color:var(--amber)}
+  .ltr{direction:ltr;display:inline-block}
+  .back{display:inline-block;padding:9px 18px;border:1.5px solid var(--purple);border-radius:9px;color:var(--purple);text-decoration:none;font-weight:700;font-size:15px;margin:0 0 4px}
+  footer{margin:34px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="back" href="store.html">رجوع للمتجر</a>
+    <h1>شيت جدول كميات BOQ</h1>
+    <p>قالب إكسل عربي للمكاتب الهندسية والمقاولين: كل بند في سطر بالوصف والوحدة والكمية والمعدل، والإجمالي بيتحسب لوحده، وآخر الجدول ملخص فيه إجمالي البنود ونسبة احتياطي والإجمالي النهائي.</p>
+    <div class="badges">
+      <span class="badge">معاينة كاملة قبل ما تدفع</span>
+      <span class="badge">استرجاع ٧ أيام</span>
+      <span class="badge">معادلات بس، بدون ماكرو</span>
+      <span class="badge">Excel وGoogle Sheets</span>
+      <span class="badge">دفع فودافون كاش</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>إيه اللي جوه الشيت</h2>
+  <ul>
+    <li><strong>ورقة «جدول الكميات»</strong>: 80 سطر جاهز، وكل سطر فيه كود البند، وصف البند، الوحدة، الكمية، المعدل، الإجمالي، وملاحظات.</li>
+    <li><strong>الإجمالي بمعادلة</strong>: الكمية × المعدل، وبيظهر لوحده لما تكتب الاتنين. مفيش جمع بالإيد ومفيش سطر بيتنسى.</li>
+    <li><strong>الوحدة من قائمة منسدلة</strong>: م3، م2، م.ط، عدد، طن، كجم، لتر، مقطوع، مجموعة، نقطة، شهر، يوم — وتقدر تكتب وحدة غيرها لو محتاج.</li>
+    <li><strong>بيانات المشروع فوق</strong>: اسم المشروع، العميل، التاريخ، المكتب، ورقم العقد.</li>
+    <li><strong>نسبة احتياطي</strong> في خانة واحدة (10% افتراضي، من 0% لـ50%)، وقيمة الاحتياطي والإجمالي النهائي بيتحسبوا لوحدهم.</li>
+    <li><strong>ملخص تلقائي آخر الجدول</strong>: إجمالي البنود، قيمة الاحتياطي، الإجمالي النهائي، وعدد البنود. ونفس الإجمالي النهائي ظاهر فوق جنب عنوان الشيت عشان تشوفه من غير ما تنزل لآخر الجدول.</li>
+    <li><strong>ورقة تعليمات</strong> بالعربي في 9 خطوات، و<strong>ورقة بيانات تجريبية</strong> لمشروع فيلا وهمي بـ15 بند بمعدلات السوق.</li>
+    <li>الطباعة مضبوطة على A4، ورأس الجدول بيتكرر في كل صفحة لو الجدول طويل.</li>
+  </ul>
+
+  <h2>المعاينة</h2>
+  <p>دي صورة من ورقة البيانات التجريبية جوه الملف نفسه. المشروع وهمي والأرقام للتوضيح.</p>
+  <div class="shot">
+    <img src="boq-card.jpg" alt="معاينة شيت جدول كميات BOQ — ورقة البيانات التجريبية">
+  </div>
+  <p class="caption">15 بند في المشروع الوهمي: إجمالي البنود 2,376,750 ج.م، واحتياطي 10% بقيمة 237,675 ج.م، والإجمالي النهائي 2,614,425 ج.م.</p>
+
+  <h3>شكل الملخص بالأرقام</h3>
+  <table class="prev">
+    <tr><th>البند</th><th>الوحدة</th><th>الكمية</th><th>المعدل (ج.م)</th><th>الإجمالي (ج.م)</th></tr>
+    <tr><td class="d">حفر وردم حتى منسوب الأساسات</td><td>م3</td><td>320</td><td>85.00</td><td>27,200.00</td></tr>
+    <tr><td class="d">خرسانة مسلحة للقواعد والأساسات والسملات</td><td>م3</td><td>110</td><td>3,200.00</td><td>352,000.00</td></tr>
+    <tr><td class="d">حديد تسليح عالي المقاومة</td><td>طن</td><td>18.5</td><td>38,000.00</td><td>703,000.00</td></tr>
+    <tr class="sum"><td class="d" colspan="4">إجمالي البنود</td><td>2,376,750.00</td></tr>
+    <tr class="sum"><td class="d" colspan="4">احتياطي 10%</td><td>237,675.00</td></tr>
+    <tr class="sum"><td class="d" colspan="4">الإجمالي النهائي</td><td>2,614,425.00</td></tr>
+  </table>
+
+  <h2>ليه الشيت ده أحسن من إكسل جاهز مجاني</h2>
+  <ul>
+    <li>الملفات المجانية بتعمل جدول بنود بس، من غير ملخص احتياطي ولا إجمالي نهائي جاهز للعرض على العميل.</li>
+    <li>مفيش فيها قائمة وحدات، فالوحدة بتتكتب بالإيد وبتختلف من سطر لسطر.</li>
+    <li>الإجمالي فيها بيتكتب بالإيد أو بمعادلة سطر سطر، وأي سطر جديد بيتنسى من الجمع.</li>
+    <li>مفيش ورقة تعليمات ولا بيانات تجريبية توضّح الشكل النهائي، ومفيش ضبط طباعة A4.</li>
+  </ul>
+
+  <section id="buy">
+    <h2>اطلب النسخة</h2>
+    <p>الطلب على واتساب، والدفع فودافون كاش. بتستلم الملف على واتساب بعد تأكيد التحويل.</p>
+
+    <div class="buy">
+      <div class="plan">
+        <h3>شيت جدول كميات BOQ</h3>
+        <p class="sub">جدول 80 سطر + ملخص احتياطي + ورقة تعليمات وبيانات تجريبية</p>
+        <p class="price">399 <span>ج.م</span></p>
+      </div>
+      <div class="plan">
+        <h3>تعديل مخصص</h3>
+        <p class="sub">بنودك وأكوادك وتصنيفاتك، وضريبة أو خصم لو محتاج، وبعدد سطور أكبر</p>
+        <p class="price">999 <span>ج.م</span></p>
+      </div>
+    </div>
+
+    <p class="cta">
+      <a href="https://wa.me/201065865313">اطلب على واتساب</a>
+    </p>
+
+    <h3>خطوات الطلب</h3>
+    <ol>
+      <li>ابعت على واتساب: اسم المكتب أو المشروع، وعدد البنود المتوقعة، والنسخة اللي عايزها.</li>
+      <li>هبعتلك رقم فودافون كاش وقيمة الطلب. حوّل وابعت صورة التحويل.</li>
+      <li>بعد ما التحويل يتأكد، الملف بيوصلك على نفس المحادثة مع دليل الاستخدام.</li>
+    </ol>
+
+    <p class="note"><strong>الدفع:</strong> فودافون كاش بالجنيه المصري على <span class="ltr">01065865313</span> (نفس رقم الواتساب).</p>
+    <p class="note"><strong>الاسترجاع:</strong> ٧ أيام بدون أسئلة. الفلوس ترجع على نفس رقم فودافون كاش اللي حوّلت منه في خلال ٣ أيام عمل، والشرط الوحيد إنك تمسح الملف من عندك.</p>
+
+    <h3>اللي بتستلمه</h3>
+    <ul>
+      <li>ملف إكسل واحد (.xlsx) فيه 3 أوراق: جدول الكميات، بيانات تجريبية، والتعليمات.</li>
+      <li>دليل استخدام قصير بالعربي جوه الملف نفسه.</li>
+      <li>معادلات بس، بدون ماكرو وبدون كود تفعيل. بيفتح على Excel وGoogle Sheets وLibreOffice.</li>
+    </ul>
+
+    <h3>الترخيص</h3>
+    <p>بتشتري حق استخدام الملف في مكتبك أو منشأتك، لمدة غير محدودة، وتقدر تعدّله وتستخدمه في مشاريعك. ممنوع إعادة بيعه أو توزيعه أو مشاركته مع مكتب أو منشأة تانية. الملكية بتفضل لمكتبة الشيتات.</p>
+
+    <h3>أسئلة متكررة</h3>
+    <p><strong>عندي أكتر من 80 بند، أعمل إيه؟</strong> كليك يمين على رقم أي سطر جوه الجدول واختار إدراج صف، والمعادلة بتنزل مع السطر الجديد والملخص بيجمعه.</p>
+    <p><strong>بيفتح على Google Sheets؟</strong> آه. المعادلات كلها عادية (جمع، ضرب، تقريب، عدّ)، فبتتحسب زي ما هي.</p>
+    <p><strong>أقدر أضيف وحدات أو بنود جاهزة لمكتبي؟</strong> آه، خانة الوحدة بتقبل أي نص غير اللي في القائمة، والوصف مفتوح. لو عايز قائمة بنود جاهزة بمعدلاتك، ده التعديل المخصص بـ999.</p>
+    <p><strong>فيه ضريبة أو خصم؟</strong> الشيت فيه نسبة احتياطي على الإجمالي. لو محتاج ضريبة أو خصم أو استقطاع، قولّي وأضيفهم في التعديل المخصص.</p>
+    <p><strong>الطباعة؟</strong> مضبوط على A4، ورأس الجدول بيتكرر في كل صفحة. للحفظ PDF: ملف ثم تصدير ثم PDF.</p>
+    <p><strong>محتاج مساعدة بعد الشراء؟</strong> كلّمني على نفس رقم الواتساب وهحلها.</p>
+  </section>
+
+  <h2>حاجات راجعها بنفسك</h2>
+  <ul>
+    <li>الشيت أداة حصر وتجميع للبنود اللي إنت بتكتبها، ومش بيقيس كميات من الرسومات أو المخططات.</li>
+    <li>المعدلات بتحددها إنت أو مكتبك؛ الشيت مش بيجيب أسعار السوق ولا بيحدّثها.</li>
+    <li>البيانات التجريبية كلها وهمية ومش مبنية على مشروع حقيقي.</li>
+  </ul>
+
+  <h2>المصادر والتراخيص</h2>
+  <p>القالب صُنع من الصفر بجداول إكسل ومعادلاتها القياسية، ومفيهوش صور أو خطوط مضمّنة من أي طرف خارجي. الخط داخل الملف Arial (خط نظام متوفر في ويندوز وماك). صور المعاينة تستخدم خط Noto Sans Arabic المرخّص بترخيص SIL Open Font License اللي بيسمح بالاستخدام التجاري.</p>
+
+  <footer>
+    مكتبة الشيتات · واتساب: <span class="ltr">01065865313</span> · <a href="store.html">كل الشيتات</a>
+  </footer>
+
+</div>
+</body>
+</html>
