@@ -61,6 +61,11 @@
   .faq p{margin:0 0 10px}
   .strip{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:16px;align-items:center;border:1px dashed #c4b5fd;background:#faf5ff;border-radius:12px;padding:14px 18px;margin-top:16px}
   .strip img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pair figure{margin:0}
+  .pair figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  .mini img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
   a{color:var(--teal)}
   footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--muted);font-size:14px}
   .wabar{position:fixed;inset-inline:0;bottom:0;background:var(--wa);color:#fff;display:none;align-items:center;justify-content:center;gap:10px;padding:12px 14px;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 -2px 10px rgba(0,0,0,.15);z-index:20}
@@ -97,7 +102,8 @@
 
 <div class="wrap">
 
-  <h2 id="sheets">الشيتات</h2>
+  <h2 id="sheets">للمحلات والمطاعم والكافيهات</h2>
+  <p class="lead">الشيتات اللي بيستخدمها صاحب المحل أو المطعم كل يوم: فواتير، عملاء وديون، مصروفات، حضور، مرتبات، مخزون.</p>
   <div class="grid">
     <div class="card">
       <img class="shot" src="pv-invoices.png" alt="شيت الفواتير والمبيعات: صورة من الملف نفسه" loading="lazy" width="800" height="500">
@@ -172,7 +178,7 @@
       </div>
     </div>
     <div class="card">
-      <img class="shot" src="pv-expenses.png" alt="إجمالي المصروفات لكل تصنيف ولكل شهر — صورة من الملف نفسه" loading="lazy" width="800" height="500">
+      <img class="shot" src="pv-expenses.png" alt="إجمالي المصروفات لكل تصنيف ولكل شهر — صورة من الملف نفسه" loading="lazy" width="800" height="500" style="object-position:top left">
       <div class="card-body">
         <h3>شيت اكسل جاهز للمصروفات اليومية</h3>
         <p>سطر لكل مصروف بالتصنيف، والشيت يجمّع كل شهر لكل تصنيف ويقارنه بميزانيته وينبهك لو تعدّت. 500 معاملة و15 تصنيف.</p>
@@ -180,6 +186,23 @@
         <div class="row">
           <a class="btn btn-ghost" href="expenses.html">شوف المعاينة</a>
           <a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%88%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%D8%A9%20%D8%A8%D9%8099%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="other">شيتات أخرى</h2>
+  <p class="lead">للمكاتب الهندسية والمقاولين والمدارس. الميزانية وسجل الدرجات بيتحصلوا جوه الباكدجات.</p>
+  <div class="grid">
+    <div class="card">
+      <img class="shot" src="boq-card.jpg" alt="جدول كميات BOQ ببيانات تجريبية — صورة من الملف نفسه" loading="lazy" width="800" height="500">
+      <div class="card-body">
+        <h3>شيت اكسل جاهز لجدول كميات BOQ</h3>
+        <p>للمكاتب الهندسية والمقاولين: كل بند في سطر بالوصف والوحدة والكمية والمعدل، والإجمالي بيتحسب لوحده، وفي الآخر ملخص تلقائي بإجمالي البنود ونسبة احتياطي والإجمالي النهائي. 80&nbsp;سطر جاهز، وورقة تعليمات وورقة بيانات تجريبية.</p>
+        <p class="price">399 <small>ج.م</small></p>
+        <div class="row">
+          <a class="btn btn-ghost" href="boq.html">شوف المعاينة</a>
+          <a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%20%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20BOQ%20%D8%A8%D9%80399%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a>
         </div>
       </div>
     </div>
@@ -207,27 +230,15 @@
         </div>
       </div>
     </div>
-    <div class="card">
-      <img class="shot" src="boq-card.jpg" alt="جدول كميات BOQ ببيانات تجريبية — صورة من الملف نفسه" loading="lazy" width="800" height="500">
-      <div class="card-body">
-        <h3>شيت اكسل جاهز لجدول كميات BOQ</h3>
-        <p>للمكاتب الهندسية والمقاولين: كل بند في سطر بالوصف والوحدة والكمية والمعدل، والإجمالي بيتحسب لوحده، وفي الآخر ملخص تلقائي بإجمالي البنود ونسبة احتياطي والإجمالي النهائي. 80&nbsp;سطر جاهز، وورقة تعليمات وورقة بيانات تجريبية.</p>
-        <p class="price">399 <small>ج.م</small></p>
-        <div class="row">
-          <a class="btn btn-ghost" href="boq.html">شوف المعاينة</a>
-          <a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B4%D9%8A%D8%AA%20%D8%AC%D8%AF%D9%88%D9%84%20%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20BOQ%20%D8%A8%D9%80399%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a>
-        </div>
-      </div>
-    </div>
   </div>
 
   <h2 id="docs">قوالب مستندات</h2>
   <p class="lead">قوالب عربية جاهزة للمستندات اللي بتطلعها كل يوم: فاتورة مبيعات، عرض سعر، وكشف حضور شهري بالعلامات. التفاصيل والمعاينة على صفحة كل قالب.</p>
   <div class="grid">
     <div class="card">
-      <span class="tag">جديد</span>
       <img class="shot" src="invoice-full.png" alt="قالب فاتورة مبيعات عربي ببيانات تجريبية — صورة من الملف نفسه" loading="lazy" width="800" height="500">
       <div class="card-body">
+        <span class="tag" style="position:static;display:inline-block;margin:0 0 6px;align-self:flex-start">جديد</span>
         <h3>قالب فاتورة مبيعات عربي</h3>
         <p>قالب فاتورة مبيعات عربي جاهز لمحلك أو شركتك: بيانات الفاتورة والعميل، جدول البنود بالكمية والسعر والخصم، والإجماليات والضريبة وحالة السداد. التفاصيل والمعاينة على صفحة القالب.</p>
         <p class="price">99 <small>ج.م</small></p>
@@ -238,9 +249,9 @@
       </div>
     </div>
     <div class="card">
-      <span class="tag">جديد</span>
       <img class="shot" src="quotation-full.png" alt="قالب عرض سعر عربي ببيانات تجريبية — صورة من الملف نفسه" loading="lazy" width="800" height="500">
       <div class="card-body">
+        <span class="tag" style="position:static;display:inline-block;margin:0 0 6px;align-self:flex-start">جديد</span>
         <h3>قالب عرض سعر عربي</h3>
         <p>قالب عرض سعر عربي جاهز لعروض الأسعار اللي بتبعتها لعملائك: بيانات العرض والعميل، جدول البنود، والإجماليات والشروط والتوقيع. التفاصيل والمعاينة على صفحة القالب.</p>
         <p class="price">99 <small>ج.م</small></p>
@@ -251,9 +262,9 @@
       </div>
     </div>
     <div class="card">
-      <span class="tag">جديد</span>
-      <img class="shot" src="attendance-full.png" alt="كشف حضور شهري بالعلامات ببيانات تجريبية — صورة من الملف نفسه" loading="lazy" width="800" height="500">
+      <img class="shot" src="attendance-full.png" alt="كشف حضور شهري بالعلامات ببيانات تجريبية — صورة من الملف نفسه" loading="lazy" width="800" height="500" style="object-position:top left">
       <div class="card-body">
+        <span class="tag" style="position:static;display:inline-block;margin:0 0 6px;align-self:flex-start">جديد</span>
         <h3>كشف حضور شهري بالعلامات</h3>
         <p>كشف حضور شهري بالعلامات لكل يوم، بالحاضر والغائب والمتأخر والإجازة، مع نسبة حضور كل موظف. التفاصيل والمعاينة على صفحة القالب.</p>
         <p class="price">99 <small>ج.م</small></p>
@@ -268,16 +279,21 @@
   <h2 id="bundles">الباكدجات</h2>
 
   <div class="bundle">
-    <div class="bundle-row solo">
+    <div class="bundle-row">
+      <div class="pair">
+        <figure><img class="cover" src="invoice-full.png" width="1504" height="1019" loading="lazy" alt="قالب فاتورة مبيعات عربي — صورة من الملف"><figcaption>فاتورة مبيعات</figcaption></figure>
+        <figure><img class="cover" src="quotation-full.png" width="1504" height="1111" loading="lazy" alt="قالب عرض سعر عربي — صورة من الملف"><figcaption>عرض سعر</figcaption></figure>
+      </div>
       <div>
         <span class="tag" style="position:static;display:inline-block;margin:0 0 8px">جديد</span>
-        <h3>باكدج قوالب المستندات</h3>
+        <h3>باكدج قوالب المستندات: فاتورة مبيعات + عرض سعر</h3>
         <ul>
           <li>قالب فاتورة مبيعات عربي</li>
           <li>قالب عرض سعر عربي</li>
         </ul>
         <p class="price">149 <small>ج.م &nbsp; <span class="crossed">بدل ١٩٨</span></small></p>
         <p class="tiny">١٩٨ = سعر القالبين لو اشتريتهم لوحدهم <span class="num">(٩٩ + ٩٩)</span> — يعني بتوفر ٤٩ جنيه.</p>
+        <p class="tiny"><strong>الباكدج ده فيه القالبين دول بس: فاتورة مبيعات + عرض سعر.</strong> كشف الحضور الشهري بالعلامات منفصل بـ٩٩ جنيه <a href="attendance-monthly.html">على صفحته</a>.</p>
         <div class="row"><a class="btn btn-ghost" href="bundle-documents.html">شوف المعاينة</a><a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%20%D9%82%D9%88%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%28%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA%20%2B%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%29%20%D8%A8%D9%80149%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a></div>
       </div>
     </div>
@@ -314,7 +330,7 @@
           <li>سجل درجات الطلاب</li>
         </ul>
         <p class="price">299 <small>ج.م &nbsp; <span class="crossed">بدل ٣٩٧</span></small></p>
-        <p class="tiny">الشيت الواحد جوه الباكدج بيطلع بـ59.8 جنيه. الـ٣٩٧ دي سعر التلاتة اللي بيتباعوا لوحدهم <span class="num">(٩٩ + ١٤٩ + ١٤٩)</span>؛ الميزانية وسجل الدرجات مبيتباعوش لوحدهم، بيتحصلوا في الباكدج بس.</p>
+        <p class="tiny">الشيت الواحد جوه الباكدج بيطلع بـ59.8 جنيه. الـ٣٩٧ المشطوبة دي سعر التلاتة اللي ليهم سعر لوحدهم <span class="num">(٩٩ + ١٤٩ + ١٤٩)</span>؛ الميزانية وسجل الدرجات مبيتباعوش لوحدهم، جوه الباكدج بس.</p>
         <div class="row"><a class="btn btn-ghost" href="bundle-299.html">التفاصيل</a><a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%20%D8%A7%D9%84%D8%AE%D9%85%D8%B3%D8%A9%20%D8%A8%D9%80299%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a></div>
       </div>
     </div>
@@ -334,7 +350,11 @@
           <li>تركيب على جهازك + شهر دعم على واتساب</li>
         </ul>
         <p class="price">599 <small>ج.م</small></p>
-        <p class="tiny">السعر ده شامل الست شيتات والتركيب وشهر الدعم — مفيش سعر مقارنة لأن التركيب والدعم مش بيتباعوا لوحدهم.</p>
+        <p class="tiny"><strong>الفرق بينه وبين باكدج الخمسة:</strong> الستة بيضيف شيت الورديات والأجر بالساعة + التركيب على جهازك + شهر دعم على واتساب. مفيش سعر مقارنة لأن التركيب والدعم مش بيتباعوا لوحدهم.</p>
+        <div class="mini">
+          <img src="pv-payroll.png" width="1238" height="928" loading="lazy" alt="كشف المرتبات — صورة من الملف">
+          <img src="pv-inventory.png" width="1555" height="962" loading="lazy" alt="تقرير المخزون — صورة من الملف">
+        </div>
         <div class="row"><a class="btn btn-ghost" href="bundle-599.html">التفاصيل</a><a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%20%D8%A7%D9%84%D8%B3%D8%AA%D8%A9%20%28%D9%A6%20%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA%20%2B%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%2B%20%D8%B4%D9%87%D8%B1%20%D8%AF%D8%B9%D9%85%29%20%D8%A8%D9%80599%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a></div>
       </div>
     </div>
@@ -360,6 +380,10 @@
   <p class="note"><strong>الاسترجاع:</strong> ٧ أيام بدون أسئلة. الفلوس ترجع على نفس رقم فودافون كاش اللي حوّلت منه في خلال ٣ أيام عمل، والشرط الوحيد إنك تمسح الملف من عندك.</p>
   <p><strong>الترخيص:</strong> حق استخدام الملف في منشأة واحدة (محلك أو شركتك) لمدة غير محدودة، وتقدر تعدّله وتضيف موظفينك. ممنوع إعادة بيعه أو توزيعه أو مشاركته مع منشأة تانية. الملكية بتفضل لمكتبة الشيتات.</p>
   <p><strong>الدعم:</strong> لو فيه أي مشكلة في الملف، كلّمني على واتساب <a class="num" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA.">01065865313</a> أو إيميل المكتبة <a href="mailto:mohamedehab56270@gmail.com?subject=%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA">mohamedehab56270@gmail.com</a> وهحلها. التسليم والرد خلال ساعتين في أوقات العمل.</p>
+
+  <h2 id="seller">مين ورا مكتبة الشيتات</h2>
+  <p>مكتبة الشيتات شغل <strong>محمد ايهاب</strong> — مهندس مصري بيعمل شيتات إكسل عربية جاهزة للمحلات والمقاولين. كل شيت بيتبني ويتجرب على بيانات تجريبية قبل ما ينزل، ولو ظهر أي خطأ في الحسابات بيتصلح ويوصلك التعديل.</p>
+  <p><strong>الدعم:</strong> كل شيت — فردي أو جوه باكدج — عليه دعم على واتساب لأي مشكلة في الملف: <a class="num" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA.">01065865313</a>. التسليم والرد خلال ساعتين في أوقات العمل.</p>
 
   <h2>أسئلة متكررة</h2>
   <div class="faq">
