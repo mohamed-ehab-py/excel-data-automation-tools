@@ -29,6 +29,9 @@
   .card{border:2px solid var(--line);border-radius:14px;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
   .card .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top right;border-bottom:1px solid var(--line);background:#f3f4f6}
   .card-body{padding:16px;display:flex;flex-direction:column;flex:1}
+  .card.noimg{border-color:#ddd6fe;background:#fbfaff}
+  .card.noimg .card-body{padding-top:22px}
+  .lead{color:var(--muted);font-size:15.5px;margin:0 0 14px;max-width:720px}
   .card h3{margin:0 0 6px;font-size:18px}
   .card p{margin:0 0 12px;color:var(--muted);font-size:14.5px;flex:1}
   .price{font-size:25px;font-weight:700;color:var(--teal);margin:0 0 12px}
@@ -76,7 +79,7 @@
 <header>
   <div class="wrap">
     <h1>مكتبة الشيتات</h1>
-    <p class="pitch">شيتات إكسل عربية جاهزة للمحلات والمطاعم والكافيهات: فواتير ومبيعات، عملاء وديون، مصروفات يومية، حضور وانصراف، مرتبات، مخزون، ميزانية، وسجل درجات. وكمان جدول كميات BOQ للمكاتب الهندسية والمقاولين. كل شيت قابل للتعديل، بمعادلات بس وبدون ماكرو.</p>
+    <p class="pitch">شيتات إكسل عربية جاهزة للمحلات والمطاعم والكافيهات: فواتير ومبيعات، عملاء وديون، مصروفات يومية، حضور وانصراف، مرتبات، مخزون، ميزانية، وسجل درجات. وكمان جدول كميات BOQ للمكاتب الهندسية والمقاولين، وقوالب مستندات: فاتورة مبيعات وعرض سعر. كل شيت قابل للتعديل، بمعادلات بس وبدون ماكرو.</p>
     <p class="hero-price">ابتداءً من ٩٩ جنيه — دفعة واحدة، من غير اشتراك</p>
     <p class="hero-refund">استرجاع ٧ أيام بدون أسئلة</p>
     <div class="hero-actions">
@@ -218,7 +221,64 @@
     </div>
   </div>
 
+  <h2 id="docs">قوالب مستندات</h2>
+  <p class="lead">قوالب عربية جاهزة للمستندات اللي بتطلعها كل يوم: فاتورة مبيعات، عرض سعر، وكشف حضور شهري بالعلامات. التفاصيل والمعاينة على صفحة كل قالب.</p>
+  <div class="grid">
+    <div class="card noimg">
+      <span class="tag">جديد</span>
+      <div class="card-body">
+        <h3>قالب فاتورة مبيعات عربي</h3>
+        <p>قالب فاتورة مبيعات عربي جاهز لمحلك أو شركتك. التفاصيل والمعاينة على صفحة القالب.</p>
+        <p class="price">99 <small>ج.م</small></p>
+        <div class="row">
+          <a class="btn btn-ghost" href="sales-invoice.html">شوف التفاصيل</a>
+          <a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%82%D8%A7%D9%84%D8%A8%20%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA%20%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D9%8099%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a>
+        </div>
+      </div>
+    </div>
+    <div class="card noimg">
+      <span class="tag">جديد</span>
+      <div class="card-body">
+        <h3>قالب عرض سعر عربي</h3>
+        <p>قالب عرض سعر عربي جاهز لعروض الأسعار اللي بتبعتها لعملائك. التفاصيل والمعاينة على صفحة القالب.</p>
+        <p class="price">99 <small>ج.م</small></p>
+        <div class="row">
+          <a class="btn btn-ghost" href="quotation.html">شوف التفاصيل</a>
+          <a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%82%D8%A7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B9%D8%B1%D8%A8%D9%8A%20%D8%A8%D9%8099%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a>
+        </div>
+      </div>
+    </div>
+    <div class="card noimg">
+      <span class="tag">جديد</span>
+      <div class="card-body">
+        <h3>كشف حضور شهري بالعلامات</h3>
+        <p>كشف حضور شهري بالعلامات لكل يوم. التفاصيل والمعاينة على صفحة القالب.</p>
+        <p class="price">99 <small>ج.م</small></p>
+        <div class="row">
+          <a class="btn btn-ghost" href="attendance-monthly.html">شوف التفاصيل</a>
+          <a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%83%D8%B4%D9%81%20%D8%AD%D8%B6%D9%88%D8%B1%20%D8%B4%D9%87%D8%B1%D9%8A%20%D8%A8%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%85%D8%A7%D8%AA%20%D8%A8%D9%8099%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <h2 id="bundles">الباكدجات</h2>
+
+  <div class="bundle">
+    <div class="bundle-row solo">
+      <div>
+        <span class="tag" style="position:static;display:inline-block;margin:0 0 8px">جديد</span>
+        <h3>باكدج قوالب المستندات</h3>
+        <ul>
+          <li>قالب فاتورة مبيعات عربي</li>
+          <li>قالب عرض سعر عربي</li>
+        </ul>
+        <p class="price">149 <small>ج.م &nbsp; <span class="crossed">بدل ١٩٨</span></small></p>
+        <p class="tiny">١٩٨ = سعر القالبين لو اشتريتهم لوحدهم <span class="num">(٩٩ + ٩٩)</span> — يعني بتوفر ٤٩ جنيه.</p>
+        <div class="row"><a class="btn btn-main" href="https://wa.me/201065865313?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A8%D8%A7%D9%83%D8%AF%D8%AC%20%D9%82%D9%88%D8%A7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%86%D8%AF%D8%A7%D8%AA%20%28%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9%20%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA%20%2B%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%29%20%D8%A8%D9%80149%20%D8%AC%D9%86%D9%8A%D9%87.">اطلب على واتساب</a></div>
+      </div>
+    </div>
+  </div>
 
   <div class="bundle">
     <div class="bundle-row">
