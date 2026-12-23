@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف حضور وانصراف شهري بالعلامات — مكتبة الشيتات</title>
+<meta name="description" content="كشف حضور شهري جاهز للطباعة في إكسل: 10 موظفين × 31 يوم، علامات ح/ت/غ/إ/ع بقوائم منسدلة وألوان، وملخص حضور ونسبة لكل موظف وإجمالي يومي.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="كشف حضور وانصراف شهري بالعلامات — مكتبة الشيتات">
+<meta property="og:description" content="كشف حضور شهري جاهز للطباعة في إكسل: 10 موظفين × 31 يوم، علامات ح/ت/غ/إ/ع بقوائم منسدلة وألوان، وملخص حضور ونسبة لكل موظف وإجمالي يومي.">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--purple:#6b21a8;--teal:#0f766e;--line:#e5e7eb;--soft:#f9fafb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.9}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(180deg,#f5f3ff,#fff);border-bottom:1px solid var(--line);padding:30px 0 22px}
+  header h1{color:var(--purple);font-size:28px;margin:0 0 8px}
+  header p{margin:0;color:var(--muted);font-size:16.5px;max-width:700px}
+  h2{color:var(--purple);font-size:22px;margin:34px 0 12px}
+  h3{font-size:17px;margin:24px 0 6px}
+  ul{padding-right:22px}
+  li{margin:7px 0}
+  img{max-width:100%;height:auto;display:block;margin:8px auto;border:1px solid #d5dce4;border-radius:10px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:99px;padding:4px 12px;font-size:13px}
+  .btn{display:inline-block;text-decoration:none;border-radius:9px;padding:10px 16px;font-size:14.5px;font-weight:700;text-align:center}
+  .btn-main{background:var(--teal);color:#fff}
+  .btn-ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+  .price{font-size:27px;font-weight:700;color:var(--teal);margin:6px 0 10px}
+  .price small{font-size:14px;font-weight:400;color:var(--muted)}
+  .box{border:2px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .box.hl{border-color:var(--teal);background:#f0fdfa}
+  .note{background:#f3f4f6;border-radius:10px;padding:12px 16px;font-size:15px;margin:10px 0}
+  .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:15px;margin:10px 0}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 56px 14px 16px;margin-bottom:10px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;right:16px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .num{direction:ltr;display:inline-block;font-weight:700;letter-spacing:.5px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 38px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>كشف حضور وانصراف شهري</h1>
+    <p>كشف شهري جاهز للطباعة أو التعليق على الحيطة: تعلّم كل يوم لكل موظف بعلامة، والشيت يلوّنها ويطلع ملخص حضور وتأخير وغياب وإجازة ونسبة حضور لكل موظف، وإجمالي الحاضرين في كل يوم.</p>
+    <div class="badges"><span class="badge">معاينة كاملة قبل ما تدفع</span><span class="badge">استرجاع ٧ أيام</span><span class="badge">A4 أفقي جاهزة للطباعة</span><span class="badge">دفع فودافون كاش</span></div>
+  </div>
+</header>
+<div class="wrap">
+
+  <p style="margin-top:22px"><a class="btn btn-ghost" href="store.html">رجوع للمعرض</a></p>
+
+  <h2>إيه اللي فيه</h2>
+  <ul>
+    <li>جدول الشهر كامل: ١٠ موظفين × ٣١ يوم، مع عمود للقسم واسم الموظف، وأرقام الأيام من ١ لـ٣١.</li>    <li>في كل يوم تختار من قائمة منسدلة: ح حاضر، ت تأخير، غ غائب، إ إجازة، ع عطلة أسبوعية — والخلايا بتتلون تلقائيًا لكل علامة لون.</li>    <li>ملخص لكل موظف في آخر الجدول: عدد أيام الحضور، التأخير، الغياب، الإجازة، ونسبة الحضور بالنسبة.</li>    <li>نسبة الحضور بتتلون: أخضر لو ٩٥٪ أو أكتر، أحمر لو أقل من ٨٥٪ — فبتشوف اللي محتاج متابعة على طول.</li>    <li>صف أخير بيجمع عدد الحاضرين في كل يوم، ومتوسط حضور الفريق كله.</li>    <li>شيت «تعليمات» جوه الملف بيشرح إزاي تغيّر الشهر وتعدّل أيام العطلة.</li>    <li>منطقة طباعة A4 أفقي مضبوطة، والورقة من اليمين لليسار، وبمعادلات بس بدون ماكرو.</li>
+  </ul>
+
+  <h2>معاينة مباشرة بدون تنزيل</h2>
+  <p>الصور دي من الملف نفسه اللي هتستلمه، بالبيانات التجريبية.</p>
+  <h3>الكشف كامل</h3><img src="attendance-full.png" alt="الكشف كامل">  <h3>الملخص ونسب الحضور</h3><img src="attendance-summary.png" alt="الملخص ونسب الحضور">  <h3>ألوان العلامات</h3><img src="attendance-colors.png" alt="ألوان العلامات">
+
+  <h2>إيه اللي مش موجود فيه</h2>
+  <ul>
+    <li>مش بيحسب ساعات ولا إضافي: الكشف ده بعلامات بس، مناسب للمحل اللي بيعلّق الكشف أو بيبعته للمحاسب. لو محتاج ساعات فعلية وإضافي من البصمات، ده شيت «الحضور والانصراف» بـ٩٩.</li>    <li>ثابت على ١٠ موظفين؛ لو عندك أكتر، قوللي وأعمل نسخة أكبر.</li>    <li>مفيش ربط بالمرتبات — ده كشف حضور بس.</li>
+  </ul>
+
+  <!-- السعر في الصفحة دي مقترح ولسه محتاج موافقة محمد قبل النشر -->
+  <h2 id="order">السعر والطلب</h2>
+  <div class="box hl">
+    <h3 style="margin-top:0">كشف حضور شهري بالعلامات</h3>
+    <p class="price">99 <small>ج.م</small></p>
+    <p style="margin:0;color:var(--muted);font-size:14.5px">ملف إكسل واحد + دليل استخدام جواه. بيوصلك على واتساب بعد تأكيد التحويل.</p>
+  </div>
+
+  <h3>خطوات الطلب</h3>
+  <ol class="steps">
+    <li>ابعت على واتساب على الرقم <span class="num">01065865313</span>: اسم محلك أو شركتك، والملف اللي عايزه.</li>
+    <li>هبعتلك تأكيد السعر. حوّل المبلغ بالجنيه المصري على فودافون كاش على نفس الرقم، وابعت صورة التحويل على واتساب.</li>
+    <li>بعد ما التحويل يتأكد، بيوصلك ملف إكسل (.xlsx) على نفس المحادثة مع دليل الاستخدام.</li>
+  </ol>
+
+  <p class="note"><strong>الاسترجاع:</strong> ٧ أيام بدون أسئلة. الفلوس ترجع على نفس رقم فودافون كاش اللي حوّلت منه في خلال ٣ أيام عمل، والشرط الوحيد إنك تمسح الملف من عندك.</p>
+  <p class="note"><strong>الترخيص:</strong> حق استخدام الملف في منشأة واحدة (محلك أو شركتك) لمدة غير محدودة، وتقدر تعدّله وتضيف بياناتك. ممنوع إعادة بيعه أو توزيعه أو مشاركته مع منشأة تانية. الملكية بتفضل لمكتبة الشيتات.</p>
+  <p class="note"><strong>الدعم:</strong> لو فيه أي مشكلة في الملف، كلّمني على نفس رقم الواتساب وهحلها.</p>
+  <p class="warn"><strong>وأنا بره مصر؟</strong> الدفع فودافون كاش بالجنيه المصري من مصر. لو أنت بره مصر، قوللي وأشوف معاك طريقة تانية.</p>
+
+  <h2>المصادر والتراخيص</h2>
+  <p>القالب صُنع من الصفر بجداول إكسل ومعادلاتها القياسية، ومفيهوش صور أو خطوط مضمّنة من أي طرف خارجي. الخط المستخدم جوه الملف Arial (خط نظام). البيانات التجريبية كلها وهمية.</p>
+
+  <p style="text-align:center;margin:32px 0"><a class="btn btn-ghost" href="store.html">رجوع للمعرض</a></p>
+</div>
+<footer><div class="wrap">مكتبة الشيتات · واتساب وفودافون كاش <span class="num">01065865313</span><br>الأسعار بالجنيه المصري. صور المعاينة من الملفات نفسها ببيانات تجريبية.</div></footer>
+<script data-goatcounter="https://maktabet-elsheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

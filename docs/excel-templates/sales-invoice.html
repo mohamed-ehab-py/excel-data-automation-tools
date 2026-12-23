@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب فاتورة مبيعات ضريبية جاهزة للطباعة — مكتبة الشيتات</title>
+<meta name="description" content="قالب إكسل عربي لفاتورة مبيعات ضريبية جاهزة للطباعة: 6 بنود بخصم لكل بند، خصم إضافي، ضريبة قيمة مضافة بنسبة تعدّلها، مدفوع ومتبقي، وحالة سداد ملوّنة. A4 وRTL.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="قالب فاتورة مبيعات ضريبية جاهزة للطباعة — مكتبة الشيتات">
+<meta property="og:description" content="قالب إكسل عربي لفاتورة مبيعات ضريبية جاهزة للطباعة: 6 بنود بخصم لكل بند، خصم إضافي، ضريبة قيمة مضافة بنسبة تعدّلها، مدفوع ومتبقي، وحالة سداد ملوّنة. A4 وRTL.">
+<meta name="theme-color" content="#0f766e">
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--purple:#6b21a8;--teal:#0f766e;--line:#e5e7eb;--soft:#f9fafb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.9}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  header{background:linear-gradient(180deg,#f5f3ff,#fff);border-bottom:1px solid var(--line);padding:30px 0 22px}
+  header h1{color:var(--purple);font-size:28px;margin:0 0 8px}
+  header p{margin:0;color:var(--muted);font-size:16.5px;max-width:700px}
+  h2{color:var(--purple);font-size:22px;margin:34px 0 12px}
+  h3{font-size:17px;margin:24px 0 6px}
+  ul{padding-right:22px}
+  li{margin:7px 0}
+  img{max-width:100%;height:auto;display:block;margin:8px auto;border:1px solid #d5dce4;border-radius:10px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:99px;padding:4px 12px;font-size:13px}
+  .btn{display:inline-block;text-decoration:none;border-radius:9px;padding:10px 16px;font-size:14.5px;font-weight:700;text-align:center}
+  .btn-main{background:var(--teal);color:#fff}
+  .btn-ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+  .price{font-size:27px;font-weight:700;color:var(--teal);margin:6px 0 10px}
+  .price small{font-size:14px;font-weight:400;color:var(--muted)}
+  .box{border:2px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .box.hl{border-color:var(--teal);background:#f0fdfa}
+  .note{background:#f3f4f6;border-radius:10px;padding:12px 16px;font-size:15px;margin:10px 0}
+  .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:15px;margin:10px 0}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 56px 14px 16px;margin-bottom:10px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;right:16px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .num{direction:ltr;display:inline-block;font-weight:700;letter-spacing:.5px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 38px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>قالب فاتورة مبيعات ضريبية</h1>
+    <p>قالب إكسل عربي بفاتورة واحدة جاهزة للطباعة أو التصدير PDF: تكتب بيانات العميل والبنود، والشيت يحسب خصم كل بند والخصم الإضافي والضريبة والإجمالي والمتبقي لوحده.</p>
+    <div class="badges"><span class="badge">معاينة كاملة قبل ما تدفع</span><span class="badge">استرجاع ٧ أيام</span><span class="badge">A4 جاهزة للطباعة</span><span class="badge">دفع فودافون كاش</span></div>
+  </div>
+</header>
+<div class="wrap">
+
+  <p style="margin-top:22px"><a class="btn btn-ghost" href="store.html">رجوع للمعرض</a></p>
+
+  <h2>إيه اللي فيه</h2>
+  <ul>
+    <li>رأس الفاتورة: اسم الشركة وبياناتها، رقم الفاتورة، تاريخ الإصدار، تاريخ الاستحقاق، اسم العميل، والرقم الضريبي.</li>    <li>حالة السداد قائمة منسدلة (مدفوعة / مستحقة / متأخرة) وبتتلون تلقائيًا: أخضر للمدفوعة، أحمر للمتأخرة، أصفر للمستحقة.</li>    <li>٦ بنود، كل بند فيه: البيان، الوحدة، الكمية، سعر الوحدة، خصم البند بالنسبة، وإجمالي البند بمعادلة (الكمية × السعر − الخصم).</li>    <li>خصم إضافي على الإجمالي في خلية نسبة تقدر تعدّلها (٢٪ في البيانات التجريبية)، وضريبة قيمة مضافة في خلية نسبة كمان (١٤٪ في الديمو) — تغيّرها لو نظامك مختلف أو تصفّرها.</li>    <li>المدفوع والمتبقي: تكتب اللي اتدفع، والمتبقي بيتحسب وبيتلون أحمر لو لسه فيه رصيد وأخضر لو اتسدد بالكامل.</li>    <li>شيت «تعليمات» جوه الملف بالعربي، ومنطقة طباعة A4 مضبوطة، والعناوين بتتكرر لو الفاتورة طالت.</li>    <li>الملف بمعادلات بس: بدون ماكرو وبدون كود تفعيل، وبيفتح ويحسب في Excel وLibreOffice، والورقة من اليمين لليسار.</li>
+  </ul>
+
+  <h2>معاينة مباشرة بدون تنزيل</h2>
+  <p>الصور دي من الملف نفسه اللي هتستلمه، بالبيانات التجريبية.</p>
+  <h3>الفاتورة كاملة</h3><img src="invoice-full.png" alt="الفاتورة كاملة">  <h3>جدول البنود</h3><img src="invoice-table.png" alt="جدول البنود">  <h3>الإجماليات وحالة السداد</h3><img src="invoice-totals.png" alt="الإجماليات وحالة السداد">
+
+  <h2>إيه اللي مش موجود فيه</h2>
+  <ul>
+    <li>مش سجل مبيعات: ده فاتورة واحدة للطباعة. لو عايز تسجّل كل فواتيرك وتطلّع ملخص شهري وأكتر عميل وأكتر صنف، ده شيت «الفواتير والمبيعات» بـ١٩٩.</li>    <li>مفيش ترقيم تلقائي للفواتير — بتكتب رقم الفاتورة بنفسك.</li>    <li>٦ بنود في الفاتورة. لو محتاج أكتر، قوللي وأعملها.</li>
+  </ul>
+
+  <!-- السعر في الصفحة دي مقترح ولسه محتاج موافقة محمد قبل النشر -->
+  <h2 id="order">السعر والطلب</h2>
+  <div class="box hl">
+    <h3 style="margin-top:0">قالب فاتورة مبيعات ضريبية</h3>
+    <p class="price">99 <small>ج.م</small></p>
+    <p style="margin:0;color:var(--muted);font-size:14.5px">ملف إكسل واحد + دليل استخدام جواه. بيوصلك على واتساب بعد تأكيد التحويل.</p>
+  </div>
+
+  <h3>خطوات الطلب</h3>
+  <ol class="steps">
+    <li>ابعت على واتساب على الرقم <span class="num">01065865313</span>: اسم محلك أو شركتك، والملف اللي عايزه.</li>
+    <li>هبعتلك تأكيد السعر. حوّل المبلغ بالجنيه المصري على فودافون كاش على نفس الرقم، وابعت صورة التحويل على واتساب.</li>
+    <li>بعد ما التحويل يتأكد، بيوصلك ملف إكسل (.xlsx) على نفس المحادثة مع دليل الاستخدام.</li>
+  </ol>
+
+  <p class="note"><strong>الاسترجاع:</strong> ٧ أيام بدون أسئلة. الفلوس ترجع على نفس رقم فودافون كاش اللي حوّلت منه في خلال ٣ أيام عمل، والشرط الوحيد إنك تمسح الملف من عندك.</p>
+  <p class="note"><strong>الترخيص:</strong> حق استخدام الملف في منشأة واحدة (محلك أو شركتك) لمدة غير محدودة، وتقدر تعدّله وتضيف بياناتك. ممنوع إعادة بيعه أو توزيعه أو مشاركته مع منشأة تانية. الملكية بتفضل لمكتبة الشيتات.</p>
+  <p class="note"><strong>الدعم:</strong> لو فيه أي مشكلة في الملف، كلّمني على نفس رقم الواتساب وهحلها.</p>
+  <p class="warn"><strong>وأنا بره مصر؟</strong> الدفع فودافون كاش بالجنيه المصري من مصر. لو أنت بره مصر، قوللي وأشوف معاك طريقة تانية.</p>
+
+  <h2>المصادر والتراخيص</h2>
+  <p>القالب صُنع من الصفر بجداول إكسل ومعادلاتها القياسية، ومفيهوش صور أو خطوط مضمّنة من أي طرف خارجي. الخط المستخدم جوه الملف Arial (خط نظام). البيانات التجريبية كلها وهمية.</p>
+
+  <p style="text-align:center;margin:32px 0"><a class="btn btn-ghost" href="store.html">رجوع للمعرض</a></p>
+</div>
+<footer><div class="wrap">مكتبة الشيتات · واتساب وفودافون كاش <span class="num">01065865313</span><br>الأسعار بالجنيه المصري. صور المعاينة من الملفات نفسها ببيانات تجريبية.</div></footer>
+<script data-goatcounter="https://maktabet-elsheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
