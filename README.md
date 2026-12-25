@@ -1,6 +1,6 @@
 # Automation and data tools (Python)
 
-Eight small Python tools: two automation demos and six spreadsheet jobs. Each one has sample input, the output it produced, a before/after image, a short terminal demo, and a README in English and Arabic.
+Nine small Python tools: two automation demos and seven spreadsheet jobs. Each one has sample input, the output it produced, a before/after image, a short terminal demo, and a README in English and Arabic.
 
 Maintainer: Mohamed Ehab (`mohamed-ehab-py`). Live page: https://mohamed-ehab-py.github.io/excel-data-automation-tools/
 
@@ -16,6 +16,7 @@ Maintainer: Mohamed Ehab (`mohamed-ehab-py`). Live page: https://mohamed-ehab-py
 | [HTML tables to Excel](html_tables_to_excel) | Turn the tables in a saved HTML file into Excel sheets, one sheet per table. |
 | [Weekly hours report](hours_report) | Turn a clock-in/clock-out log into hours per employee per week. |
 | [Reconcile two lists](reconcile) | Match a bank statement against a ledger: matched rows, same reference with a different amount, and rows only on one side. |
+| [Refresh a master sheet from exports](refresh_master) | Take a folder of periodic exports, upsert them into one master sheet by a key column, and keep a cumulative change log (new rows, changed cells, rows that went missing). |
 
 Requirements: Python 3 and `pip install openpyxl`. Run each tool from its own folder, for example:
 
