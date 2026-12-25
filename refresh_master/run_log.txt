@@ -1,0 +1,17 @@
+--- run 1: python refresh_master.py sample_2026-01.xlsx master_out.xlsx
+sample_2026-01.xlsx: rows=8 new=8 updated=0 same=0 missing=0
+TOTAL new=8 updated=0 missing=0 log_rows=8
+saved master_out.xlsx
+--- run 2: add February
+sample_2026-02.xlsx: rows=8 new=1 updated=2 same=5 missing=1
+TOTAL new=1 updated=2 missing=1 log_rows=4
+saved master_out.xlsx
+--- run 3: add March
+sample_2026-03.xlsx: rows=10 new=1 updated=2 same=7 missing=0
+TOTAL new=1 updated=2 missing=0 log_rows=4
+saved master_out.xlsx
+--- run 4: same folder again (nothing new)
+skip (already applied): sample_2026-01.xlsx
+skip (already applied): sample_2026-02.xlsx
+skip (already applied): sample_2026-03.xlsx
+nothing new: every file in the folder is already in the master
